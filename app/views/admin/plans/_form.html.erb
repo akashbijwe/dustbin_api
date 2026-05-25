@@ -1,0 +1,48 @@
+<div class="form-group row">
+	<%= f.label :name, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.select :name, options_for_select(Plan.names.keys, selected: plan.name), {}, { :class => 'form-control' } %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :pack_type, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.select :pack_type, options_for_select(Plan.pack_types.keys, selected: plan.pack_type), {}, { :class => 'form-control' } %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :price_unit, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.select :price_unit, options_for_select(Plan.price_units.keys, selected: plan.price_unit), {}, { :class => 'form-control' } %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :price, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :price, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :contract_count, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :contract_count, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :expiry, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :expiry, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :expiry_unit, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.select :expiry_unit, options_for_select(Plan.expiry_units.keys, selected: plan.expiry_unit), {}, { :class => 'form-control' } %>
+	</div>
+</div>

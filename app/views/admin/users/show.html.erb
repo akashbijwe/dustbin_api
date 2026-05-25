@@ -1,0 +1,68 @@
+<div class="panel-group">
+	<div class="panel panel-default">
+		<div class="panel-heading"><b><h4>User details - <%= @user.first_name.titleize %></b></h4></div>
+		<div class="panel-body">
+			<p>
+				<strong>Name : </strong><%= @user.first_name %>
+			<p>
+
+			<p>
+				<strong>Email : </strong><%= @user.email %>
+			<p>
+
+			<p>
+				<strong>Verified : </strong><%= @user.verified.present? ? @user.verified.to_s+", " : "" %> <%= @user.confirmed? ? "EMAIL VERIFIED" : "NO EMAIL VERIFIED" %>
+			<p>
+
+			<p>
+				<strong>Provider : </strong><%= @user.provider ? @user.provider : "DIRECT" %>
+			<p>
+			
+
+			<p>
+				<strong>Role : </strong><%= @user.role %>
+			<p>
+
+			<p>
+				<strong>Client Count : </strong><%= @clients.count %>
+			<p>
+
+			<p>
+				<strong>Contract Count : </strong><%= @contracts.count %>
+			<p>
+			<p>
+				<strong>Invoice Count : </strong><%= @invoice_count %>
+			<p>
+			<hr>
+			<h4>Last Session Activity</h4>	
+			<p>
+				<strong>Login: </strong><%= @last_session_activity.login %>
+			</p>
+			<p>
+				<strong>Email: </strong><%= @last_session_activity.email %>
+			</p>
+			<p>
+				<strong>Activity Time : </strong><%= @last_session_activity.activity_time %>
+			</p>
+			<p>
+				<strong>Platform: </strong><%= @last_session_activity.platform %>
+			</p>
+			<p>
+				<strong>Remote IP: </strong><%= @last_session_activity.remote_ip %>
+			</p>
+			<p>
+				<strong>User Agent: </strong><%= @last_session_activity.user_agent %>
+			</p>
+			<p>
+				<strong>location: </strong><%= @last_session_activity.location %>
+			</p>
+
+		</div>
+		<div class="panel-footer">
+			<%= link_to "Back", admin_users_path, class: "btn btn-default"%>
+			<% role = @user.admin? ? 'user' : 'admin'%>
+			<%= link_to "#{role == "user" ? "Remove" : "Make"} Admin", set_role_admin_user_path(@user.slug, role: role), method: :put, class: "btn btn-sm btn-primary" %>
+		</div>		
+	</div>
+</div>
+

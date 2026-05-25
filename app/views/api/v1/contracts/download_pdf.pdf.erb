@@ -1,0 +1,1733 @@
+<title>
+  <%= contract.project_name %>
+</title>
+<style>
+  * {
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 0.75px;
+  }
+
+  .row::after,
+  .clearfix:after {
+    display: block;
+    clear: both;
+    content: "";
+  }
+
+  .contract {
+    padding: 0 10%;
+  }
+
+  .signprt {
+    position: relative;
+  }
+
+  .signprt:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .sign-box {
+    min-height: 100px;
+    margin-bottom: 5px;
+    padding: 35px 0 0 0;
+    text-align: center;
+  }
+
+  .sign-box img {
+    max-height: 70px;
+    max-width: 100%;
+  }
+
+  .name-date {
+    border-bottom: solid 1px #f2f2f2;
+    padding-bottom: 7px;
+    margin-bottom: 7px;
+  }
+
+  .verified {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border: solid 1px rgba(91, 187, 101, 0.19);
+    background-color: rgba(0, 150, 16, 0.03);
+    padding: 20px;
+    color: #009610;
+  }
+
+  .verified svg {
+    height: 40px;
+  }
+
+  .lines {
+    padding: 15px 0;
+    border-top: solid 1px #eceef3;
+  }
+
+  .lines:last-child {
+    border-bottom: solid 1px #eceef3;
+  }
+
+  .history {
+    padding: 30px;
+    background-color: #f7f9fa;
+  }
+
+  .history .status {
+    border-radius: 17.5px;
+    border: solid 1px #cde2ec;
+    padding: 5px 10px;
+    width: max-content;
+    display: inline-block;
+  }
+
+  .history .status .circle {
+    width: 8px;
+    height: 8px;
+    background-color: #009d35;
+    border-radius: 50%;
+    margin-right: 7px;
+    display: inline-block;
+  }
+
+  .new-page {
+    page-break-before: always;
+  }
+
+
+  .draft,
+  .inprogress {
+    background-color: #e8c573;
+  }
+
+  .sent {
+    background-color: #73e881;
+  }
+
+  .in-review,
+  .approved {
+    background-color: #44bdca;
+  }
+
+  .proposed {
+    background-color: #696ab3;
+  }
+
+  .rejected {
+    background-color: #f20d6d;
+  }
+
+  .col-1 {
+    width: 8.333333333333332%;
+    float: left;
+  }
+
+  .col-2 {
+    width: 16.666666666666664%;
+    float: left;
+  }
+
+  .col-3 {
+    width: 25%;
+    float: left;
+  }
+
+  .col-4 {
+    width: 33.33333333333333%;
+    float: left;
+  }
+
+  .col-5 {
+    width: 41.66666666666667%;
+    float: left;
+  }
+
+  .col-6 {
+    width: 50%;
+    float: left;
+  }
+
+  .col-7 {
+    width: 58.333333333333336%;
+    float: left;
+  }
+
+  .col-8 {
+    width: 66.66666666666666%;
+    float: left;
+  }
+
+  .col-9 {
+    width: 75%;
+    float: left;
+  }
+
+  .col-10 {
+    width: 83.33333333333334%;
+    float: left;
+  }
+
+  .col-11 {
+    width: 91.66666666666666%;
+    float: left;
+  }
+
+  .col-12 {
+    width: 100%;
+    float: left;
+  }
+
+
+  a {
+    text-decoration: none;
+    color: #1e1e1e;
+  }
+
+  a:hover {
+    text-decoration: none;
+    color: #1e1e1e;
+  }
+
+  .bold {
+    font-family: "Lato", sans-serif;
+    font-weight: bold;
+  }
+
+  .light {
+    font-family: "Lato", sans-serif;
+    font-weight: 300;
+  }
+
+  .color-default {
+    color: #1e1e1e;
+  }
+
+  .color-light {
+    color: #666;
+  }
+
+  .color-extra-light {
+    color: 637281;
+  }
+
+  .color-extra-light2 {
+    color: #8a92a2;
+  }
+
+  .color-extra-light4 {
+    color: #4d5963;
+  }
+
+  .color-extra-light3 {
+    opacity: 0.8;
+    color: #1e1e1e;
+  }
+
+  .color-white {
+    color: #fff;
+  }
+
+  .color-success {
+    color: #28a745;
+  }
+
+  .color-primary {
+    color: #1e1e1e;
+  }
+
+  .color-secondary {
+    color: #23dac6;
+  }
+
+  .color-third {
+    color: #2e78dd;
+  }
+
+  .color-grey1 {
+    color: #ffffff;
+    opacity: 0.2;
+  }
+
+  .color-grey2 {
+    color: #ffffff;
+    opacity: 0.8;
+  }
+
+  .color-grey3 {
+    color: #ffffff;
+    opacity: 0.7;
+  }
+
+  .color-red {
+    color: rgb(217, 87, 103);
+  }
+
+  .bg-white {
+    background-color: #fff;
+  }
+
+  .bg-primary {
+    background-color: #1e1e1e !important;
+  }
+
+  .bg-secondary {
+    background-color: #23dac6;
+  }
+
+  .bg-third {
+    background-color: #2e78dd;
+  }
+
+  .bg-grey1 {
+    background-color: #fcfcfb;
+  }
+
+  .link,
+  a.link:not([href]),
+  a.link:not([href]):not([tabindex]),
+  .link:hover {
+    color: #2e78dd;
+  }
+
+  .link2,
+  .link2:hover {
+    color: #23dac6;
+  }
+
+  .pointer {
+    cursor: pointer;
+  }
+
+  .text {
+    cursor: text;
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+
+  .capitalize {
+    text-transform: capitalize;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .left {
+    text-align: left;
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  .justify {
+    text-align: justify;
+  }
+
+  .initial {
+    text-align: initial;
+  }
+
+  .m-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .none {
+    display: none;
+  }
+
+  .none-imp {
+    display: none !important;
+  }
+
+  .block {
+    display: block;
+  }
+
+  .inline {
+    display: inline;
+  }
+
+  .inline-block {
+    display: inline-block;
+  }
+
+  .visible {
+    visibility: visible;
+  }
+
+  .visible-n {
+    visibility: hidden;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .w0 {
+    width: 0;
+  }
+
+  .w50 {
+    width: 50%;
+  }
+
+  .w75 {
+    width: 75%;
+  }
+
+  .w100 {
+    width: 100%;
+  }
+
+  /*********** Padding classes **********/
+  .p0 {
+    padding: 0;
+  }
+
+  .p5 {
+    padding: 5px;
+  }
+
+  .p10 {
+    padding: 10px;
+  }
+
+  .p15 {
+    padding: 15px;
+  }
+
+  .p20 {
+    padding: 20px;
+  }
+
+  .p25 {
+    padding: 25px;
+  }
+
+  .p30 {
+    padding: 30px;
+  }
+
+  .p35 {
+    padding: 35px;
+  }
+
+  .p40 {
+    padding: 40px;
+  }
+
+  .p45 {
+    padding: 45px;
+  }
+
+  .p50 {
+    padding: 50px;
+  }
+
+  .p1vw {
+    padding: 1vw;
+  }
+
+  .p15 {
+    padding: 1.5vw;
+  }
+
+  .p2vw {
+    padding: 2vw;
+  }
+
+  .p2-5vw {
+    padding: 2.5vw;
+  }
+
+  .p3vw {
+    padding: 3vw;
+  }
+
+  .p3-5vw {
+    padding: 3.5vw;
+  }
+
+  .pl0 {
+    padding-left: 0;
+  }
+
+  .pl5 {
+    padding-left: 5px;
+  }
+
+  .pl10 {
+    padding-left: 10px;
+  }
+
+  .pr30 {
+    padding-left: 12.5px;
+  }
+
+  .pl15 {
+    padding-left: 15px;
+  }
+
+  .pl20 {
+    padding-left: 20px;
+  }
+
+  .pl25 {
+    padding-left: 25px;
+  }
+
+  .pl30 {
+    padding-left: 30px;
+  }
+
+  .pl35 {
+    padding-left: 35px;
+  }
+
+  .pl40 {
+    padding-left: 40px;
+  }
+
+  .pl45 {
+    padding-left: 45px;
+  }
+
+  .pl50 {
+    padding-left: 50px;
+  }
+
+  .pl1vw {
+    padding-left: 1vw;
+  }
+
+  .pl2vw {
+    padding-left: 2vw;
+  }
+
+  .pl3vw {
+    padding-left: 3vw;
+  }
+
+  .pl4vw {
+    padding-left: 4vw;
+  }
+
+  .pl5vw {
+    padding-left: 5vw;
+  }
+
+  .pl6vw {
+    padding-left: 6vw;
+  }
+
+  .pl7vw {
+    padding-left: 7vw;
+  }
+
+  .pr0 {
+    padding-right: 0;
+  }
+
+  .pr5 {
+    padding-right: 5px;
+  }
+
+  .pr10 {
+    padding-right: 10px;
+  }
+
+  .pr30 {
+    padding-right: 12.5px;
+  }
+
+  .pr15 {
+    padding-right: 15px;
+  }
+
+  .pr20 {
+    padding-right: 20px;
+  }
+
+  .pr25 {
+    padding-right: 25px;
+  }
+
+  .pr30 {
+    padding-right: 30px;
+  }
+
+  .pr35 {
+    padding-right: 35px;
+  }
+
+  .pr40 {
+    padding-right: 40px;
+  }
+
+  .pr45 {
+    padding-right: 45px;
+  }
+
+  .pr50 {
+    padding-right: 50px;
+  }
+
+  .pr1vw {
+    padding-right: 1vw;
+  }
+
+  .pr2vw {
+    padding-right: 2vw;
+  }
+
+  .pr3vw {
+    padding-right: 3vw;
+  }
+
+  .pr4vw {
+    padding-right: 4vw;
+  }
+
+  .pr5vw {
+    padding-right: 5vw;
+  }
+
+  .pr6vw {
+    padding-right: 6vw;
+  }
+
+  .pr7vw {
+    padding-right: 7vw;
+  }
+
+  .pt0 {
+    padding-top: 0;
+  }
+
+  .pt5 {
+    padding-top: 5px;
+  }
+
+  .pt8 {
+    padding-top: 8px;
+  }
+
+  .pt10 {
+    padding-top: 10px;
+  }
+
+  .pt15 {
+    padding-top: 15px;
+  }
+
+  .pt20 {
+    padding-top: 20px;
+  }
+
+  .pt25 {
+    padding-top: 25px;
+  }
+
+  .pt30 {
+    padding-top: 30px;
+  }
+
+  .pt35 {
+    padding-top: 35px;
+  }
+
+  .pt40 {
+    padding-top: 40px;
+  }
+
+  .pt45 {
+    padding-top: 45px;
+  }
+
+  .pt50 {
+    padding-top: 50px;
+  }
+
+  .pt1vh {
+    padding-top: 1vh;
+  }
+
+  .pt2vh {
+    padding-top: 2vh;
+  }
+
+  .pt3vh {
+    padding-top: 3vh;
+  }
+
+  .pt4vh {
+    padding-top: 4vh;
+  }
+
+  .pt5vh {
+    padding-top: 5vh;
+  }
+
+  .pt6vh {
+    padding-top: 6vh;
+  }
+
+  .pt7vh {
+    padding-top: 7vh;
+  }
+
+  .pb0 {
+    padding-bottom: 0;
+  }
+
+  .pb5 {
+    padding-bottom: 5px;
+  }
+
+  .pb10 {
+    padding-bottom: 10px;
+  }
+
+  .pb15 {
+    padding-bottom: 15px;
+  }
+
+  .pb20 {
+    padding-bottom: 20px;
+  }
+
+  .pb25 {
+    padding-bottom: 25px;
+  }
+
+  .pb30 {
+    padding-bottom: 30px;
+  }
+
+  .pb35 {
+    padding-bottom: 35px;
+  }
+
+  .pb40 {
+    padding-bottom: 40px;
+  }
+
+  .pb45 {
+    padding-bottom: 45px;
+  }
+
+  .pb50 {
+    padding-bottom: 50px;
+  }
+
+  .pb1vh {
+    padding-bottom: 1vh;
+  }
+
+  .pb2vh {
+    padding-bottom: 2vh;
+  }
+
+  .pb3vh {
+    padding-bottom: 3vh;
+  }
+
+  .pb4vh {
+    padding-bottom: 4vh;
+  }
+
+  .pb5vh {
+    padding-bottom: 5vh;
+  }
+
+  .pb6vh {
+    padding-bottom: 6vh;
+  }
+
+  .pb7vh {
+    padding-bottom: 7vh;
+  }
+
+  /*********** END Padding classes **********/
+
+  .fr {
+    float: right;
+  }
+
+  .fl {
+    float: left;
+  }
+
+  .relative {
+    position: relative;
+  }
+
+  .absolute {
+    position: absolute;
+  }
+
+  .fixed {
+    position: fixed;
+  }
+
+  .static {
+    position: static;
+  }
+
+  .v-baseline {
+    vertical-align: baseline;
+  }
+
+  .v-middle {
+    vertical-align: middle;
+  }
+
+  .v-bottom {
+    vertical-align: bottom;
+  }
+
+  .v-sub {
+    vertical-align: sub;
+  }
+
+  .v-top {
+    vertical-align: top;
+  }
+
+  .v-super {
+    vertical-align: super;
+  }
+
+  .v-unset {
+    vertical-align: unset;
+  }
+
+  /***** Font ******/
+  .f8 {
+    font-size: 8px;
+  }
+
+  .f10 {
+    font-size: 10px;
+  }
+
+  .f11 {
+    font-size: 11px;
+  }
+
+  .f12 {
+    font-size: 12px;
+  }
+
+  .f13 {
+    font-size: 13px;
+  }
+
+  .f14 {
+    font-size: 14px;
+  }
+
+  .f16 {
+    font-size: 16px;
+  }
+
+  .f18 {
+    font-size: 18px;
+  }
+
+  .f20 {
+    font-size: 20px;
+  }
+
+  .f25 {
+    font-size: 25px;
+  }
+
+  .f30 {
+    font-size: 30px;
+  }
+
+  .f32 {
+    font-size: 32px;
+  }
+
+  .f35 {
+    font-size: 35px;
+  }
+
+  .f40 {
+    font-size: 40px;
+  }
+
+  .f50 {
+    font-size: 50px;
+  }
+
+  /***** END Font ******/
+
+  /***** Margin *******/
+  .m0 {
+    margin: 0;
+  }
+
+  .mt3 {
+    margin-top: 3px;
+  }
+
+  .mt5 {
+    margin-top: 5px;
+  }
+
+  .mt10 {
+    margin-top: 10px;
+  }
+
+  .mt15 {
+    margin-top: 15px;
+  }
+
+  .mt20 {
+    margin-top: 20px;
+  }
+
+  .mt25 {
+    margin-top: 25px;
+  }
+
+  .mt30 {
+    margin-top: 30px;
+  }
+
+  .mt35 {
+    margin-top: 35px;
+  }
+
+  .mt40 {
+    margin-top: 40px;
+  }
+
+  .mt45 {
+    margin-top: 45px;
+  }
+
+  .mt50 {
+    margin-top: 50px;
+  }
+
+  .mr5 {
+    margin-right: 5px;
+  }
+
+  .mr10 {
+    margin-right: 10px;
+  }
+
+  .mr15 {
+    margin-right: 15px;
+  }
+
+  .mr20 {
+    margin-right: 20px;
+  }
+
+  .mr25 {
+    margin-right: 25px;
+  }
+
+  .mr30 {
+    margin-right: 30px;
+  }
+
+  .mr35 {
+    margin-right: 35px;
+  }
+
+  .mr40 {
+    margin-right: 40px;
+  }
+
+  .mb0 {
+    margin-bottom: 0;
+  }
+
+  .mb5 {
+    margin-bottom: 5px;
+  }
+
+  .mb10 {
+    margin-bottom: 10px;
+  }
+
+  .mb15 {
+    margin-bottom: 15px;
+  }
+
+  .mb20 {
+    margin-bottom: 20px;
+  }
+
+  .mb25 {
+    margin-bottom: 25px;
+  }
+
+  .mb30 {
+    margin-bottom: 30px;
+  }
+
+  .mb35 {
+    margin-bottom: 35px;
+  }
+
+  .mb40 {
+    margin-bottom: 40px;
+  }
+
+  .mb45 {
+    margin-bottom: 45px;
+  }
+
+  .mb50 {
+    margin-bottom: 50px;
+  }
+
+  .mb60 {
+    margin-bottom: 60px;
+  }
+
+  .ml5 {
+    margin-left: 5px;
+  }
+
+  .ml10 {
+    margin-left: 10px;
+  }
+
+  .ml15 {
+    margin-left: 15px;
+  }
+
+  .ml20 {
+    margin-left: 20px;
+  }
+
+  .ml25 {
+    margin-left: 25px;
+  }
+
+  .ml30 {
+    margin-left: 30px;
+  }
+
+  .ml35 {
+    margin-left: 35px;
+  }
+
+  .ml40 {
+    margin-left: 40px;
+  }
+
+  /***** Margin END *******/
+
+  .height100vh {
+    height: 100vh;
+  }
+
+  .border-grey {
+    border: solid 1px #eceef3;
+  }
+
+  .border-bottom-grey {
+    border-bottom: solid 1px #eceef3;
+  }
+
+  .border-top-grey {
+    border-top: solid 1px #eceef3;
+  }
+
+  .border-top-light-grey {
+    border-top: solid 1px #c3d1ff;
+  }
+
+  .brc {
+    border-radius: 50%;
+  }
+
+  .br0 {
+    border-radius: 0;
+  }
+
+  .br5 {
+    border-radius: 5px;
+  }
+
+  .br8 {
+    border-radius: 8px;
+  }
+
+  .br10 {
+    border-radius: 10px;
+  }
+
+  .br20 {
+    border-radius: 20px;
+  }
+
+  /*** Text decoration ****/
+  .underline {
+    text-decoration: underline;
+  }
+
+  .line-through {
+    text-decoration: line-through;
+  }
+
+  .dec-none {
+    text-decoration: none;
+  }
+
+  .h12 {
+    height: 12px;
+  }
+
+  .h15 {
+    height: 15px;
+  }
+
+  .h18 {
+    height: 18px;
+  }
+
+  .h20 {
+    height: 20px;
+  }
+
+  .h25 {
+    height: 25px;
+  }
+
+  .h30 {
+    height: 30px;
+  }
+
+  .ellipsis {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .outline-none {
+    outline: none;
+  }
+</style>
+<div class="contract">
+  <div class="container">
+    <!-- Page 1 -->
+    <% if contract.picture.present? %>
+      <table width="100%" height="1070px">
+        <tr>
+          <td width="100%" height="1070px" style="vertical-align: middle; text-align: center;">
+            <img src="<%= contract.picture ? contract.picture.photo_url : "" %>">
+          </td>
+        </tr>
+      </table>
+    <% end %>
+
+    <!-- page 2 -->
+    <div class="card page2 new-page">
+      <div class="f35 mb40 bold"> Service contract </div>
+      <div class="f20 bold mb15"> <%= contract.project_name %> </div>
+      <div class="color-default f16 mb50"> <%= pdf_terms[:k1] %> <b> <%= contract.expiration_date %> </b> <%= pdf_terms[:k2]%>
+      </div>
+      <div class="row mb50 f16">
+        <div class="col-6">
+          <div class="pr30">
+            <div class="mb15 f20 border-bottom-grey bold pb10">Client</div>
+            <div class="color-default f16 bold mb10"><%= client.business_name %></div>
+            <div class="color-extra-light2 f14 mb15">
+              <div class="w75">
+                <%= client.full_address %>.
+              </div>
+            </div>
+            <div class="mb10 bold f14"> TAX ID: <%= client.tax_id_number.present? ? client.tax_id_number : '-' %></div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="pl30">
+            <div class="mb15 f20 border-bottom-grey bold pb10">Contractor</div>
+            <div class="color-default f16 bold mb10"><%= contract.user.first_name %></div>
+            <div class="color-extra-light2 f14 mb15">
+              <div class="w75">
+                <%= contract.user.full_address %>
+              </div>
+            </div>
+            <div class="mb10 bold f14"> TAX ID: <%= contract.user.organization.present? ? contract.user.organization.tax_id_number : '-' %></div>
+          </div>
+        </div>
+      </div>
+      <div class="mb30">
+        <div class="f20 mb15 bold"> Services </div>
+        <div class="f16"> 
+          <%= pdf_terms[:k3] %>
+        </div>
+      </div>
+      <div class="mb50">
+        <div class="f20 mb15 bold"> Signatures </div>
+        <div class="f16">
+          <%= pdf_terms[:k4] %>
+        </div>
+      </div>
+      <div class="row mb25 f16">
+        <div class="col-6">
+          <div class="p15 pr30">
+            <div class="mb5 f16 clearfix">
+              <div class="fl color-default f18 bold"> Client </div>
+              <div class="fr right w50 color-extra-light2 f16"><%= client.business_name %></div>
+            </div>
+            <div class="sign-container bg-grey1 br8 p15 f14">
+              <div class="sign-box signprt">
+                <% client_sign =  contract.client_sign %>
+                <img class="pointer-none" src="<%= client_sign ? client_sign.picture.manual_link : "" %>"></div>
+              <div class="name-date clearfix color-light">
+                <div class="fr w50 right">
+                  <%= client_sign ? client_sign.created_at.strftime("%b %d, %Y") : "" %>
+                </div>
+              </div>
+              <div class="clearfix uppercase">
+                <div class="fl bold">Signature</div>
+                <div class="fr bold">Date</div>
+              </div>
+            </div>
+            <% if client_sign %>
+              <div class="verified clearfix">
+                <div class="fl">
+                  <div class="bold f16 mb5"> Signed Digitally </div>
+                  <div class="f13"><%= client_sign.created_at.strftime('%b %d, %Y, %I:%M:%S %p') %></div>
+                </div>
+
+                <div class="fr">
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <svg width="64px" height="52px" viewBox="0 0 64 52" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <!-- Generator: Sketch 61 (89581) - https://sketch.com -->
+                    <title>Group 2</title>
+                    <desc>Created with Sketch.</desc>
+                    <g id="Web" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                      <g id="CI_6-_signature.." transform="translate(-855.000000, -1055.000000)">
+                        <g id="Group-2" transform="translate(855.000000, 1057.000000)">
+                          <circle id="Oval" stroke="#009610" stroke-width="2.63999999" cx="32.5599998" cy="24.1999999"
+                            r="24.1999999"></circle>
+                          <circle id="Oval-Copy" stroke="#009610" stroke-width="1.30680001" cx="31.6799998"
+                            cy="24.6399999" r="16.7199999"></circle>
+                          <g id="Group" transform="translate(0.000000, 16.720000)">
+                            <path
+                              d="M3.51999998,0.439999998 C1.81896296,0.439999998 0.439999998,1.81896296 0.439999998,3.51999998 L0.439999998,11.4399999 C0.439999998,13.141037 1.81896296,14.5199999 3.51999998,14.5199999 L59.8399997,14.5199999 C61.5410367,14.5199999 62.9199997,13.141037 62.9199997,11.4399999 L62.9199997,3.51999998 C62.9199997,1.81896296 61.5410367,0.439999998 59.8399997,0.439999998 L3.51999998,0.439999998 Z"
+                              id="Rectangle" stroke="#009610" stroke-width="0.879999995" fill="#FFFFFF"></path>
+                            <path
+                              d="M3.16799998,1.75999999 L60.1919997,1.75999999 C60.9696166,1.75999999 61.5999997,2.39038306 61.5999997,3.16799998 L61.5999997,11.7919999 C61.5999997,12.5696169 60.9696166,13.1999999 60.1919997,13.1999999 L3.16799998,13.1999999 C2.39038306,13.1999999 1.75999999,12.5696169 1.75999999,11.7919999 L1.75999999,3.16799998 C1.75999999,2.39038306 2.39038306,1.75999999 3.16799998,1.75999999 Z"
+                              id="Rectangle-Copy-5" stroke="#009610" stroke-width="0.791999975" fill="#009610"></path>
+                            <path
+                              d="M13.1718399,11.88 L15.9491199,4.39296004 L14.4073599,4.39296004 L12.4537599,9.95808001 L10.5001599,4.39296004 L8.90559995,4.39296004 L11.6723199,11.88 L13.1718399,11.88 Z M21.5987199,11.88 L21.5987199,10.5072 L18.3673599,10.5072 L18.3673599,8.77536001 L21.2924799,8.77536001 L21.2924799,7.47648002 L18.3673599,7.47648002 L18.3673599,5.76576003 L21.5987199,5.76576003 L21.5987199,4.39296004 L16.9100799,4.39296004 L16.9100799,11.88 L21.5987199,11.88 Z M24.5238399,11.88 L24.5238399,8.99712001 L25.2841599,8.99712001 L26.7519999,11.88 L28.3782398,11.88 L26.7731199,8.81760001 C27.7551998,8.53248001 28.3676798,7.75104002 28.3676798,6.69504002 C28.3676798,5.39616003 27.4383999,4.39296004 25.9811199,4.39296004 L23.0559999,4.39296004 L23.0559999,11.88 L24.5238399,11.88 Z M25.7065599,7.74048002 L24.5238399,7.74048002 L24.5238399,5.66016003 L25.7065599,5.66016003 C26.4563199,5.66016003 26.8787199,6.07200003 26.8787199,6.70560002 C26.8787199,7.32864002 26.4563199,7.74048002 25.7065599,7.74048002 Z M31.1343998,11.88 L31.1343998,4.39296004 L29.6559998,4.39296004 L29.6559998,11.88 L31.1343998,11.88 Z M34.3129598,11.88 L34.3129598,8.96544001 L37.2169598,8.96544001 L37.2169598,7.62432002 L34.3023998,7.62432002 L34.3023998,5.77632003 L37.5759998,5.77632003 L37.5759998,4.39296004 L32.8451198,4.39296004 L32.8451198,11.88 L34.3129598,11.88 Z M40.2582398,11.88 L40.2582398,4.39296004 L38.7798398,4.39296004 L38.7798398,11.88 L40.2582398,11.88 Z M46.6575997,11.88 L46.6575997,10.5072 L43.4262398,10.5072 L43.4262398,8.77536001 L46.3513597,8.77536001 L46.3513597,7.47648002 L43.4262398,7.47648002 L43.4262398,5.76576003 L46.6575997,5.76576003 L46.6575997,4.39296004 L41.9689598,4.39296004 L41.9689598,11.88 L46.6575997,11.88 Z M50.7865597,11.88 C52.9196797,11.88 54.4931197,10.5072 54.4931197,8.14176002 C54.4931197,5.77632003 52.9302397,4.39296004 50.7971197,4.39296004 L48.1148797,4.39296004 L48.1148797,11.88 L50.7865597,11.88 Z M50.7337597,10.52832 L49.5721597,10.52832 L49.5721597,5.74464003 L50.7443197,5.74464003 C51.9692797,5.74464003 52.9830397,6.51552002 52.9830397,8.14176002 C52.9830397,9.77856001 51.9587197,10.52832 50.7337597,10.52832 Z"
+                              id="VERIFIED" stroke="#FFFFFF" stroke-width="0.5" fill="#FFFFFF" fill-rule="nonzero">
+                            </path>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p15 pr30">
+            <div class="mb5 f16 clearfix">
+              <div class="fl color-default f18 bold"> Contractor</div>
+              <div class="fr right w50 color-extra-light2 f14"><%= contract.user.full_name %></div>
+            </div>
+            <div class="sign-container bg-grey1 br8 p15 f14">
+              <% contractor_sign = contract.contractor_sign %>
+              <div class="sign-box signprt"><img class="pointer-none"
+                  src="<%= contractor_sign ? contractor_sign.picture.manual_link : "" %>"></div>
+              <div class="name-date clearfix color-light">
+                <div class="fr w50 right">
+                  <%= contractor_sign ? contractor_sign.created_at.strftime("%b %d, %Y") : "" %>
+                </div>
+              </div>
+              <div class="clearfix uppercase">
+                <div class="fl bold">Signature</div>
+                <div class="fr bold">Date</div>
+              </div>
+            </div>
+            <div class="verified clearfix">
+              <div class="fl">
+                <div class="bold f16 mb5"> Signed Digitally </div>
+                <div class="f13"><%= contractor_sign ? contractor_sign.created_at.strftime('%b %d, %Y, %I:%M:%S %p') : "" %> </div>
+              </div>
+              <% if contractor_sign %>
+                <div class="fr">
+                  <?xml version="1.0" encoding="UTF-8"?>
+                  <svg width="64px" height="52px" viewBox="0 0 64 52" version="1.1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <!-- Generator: Sketch 61 (89581) - https://sketch.com -->
+                    <title>Group 2</title>
+                    <desc>Created with Sketch.</desc>
+                    <g id="Web" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                      <g id="CI_6-_signature.." transform="translate(-855.000000, -1055.000000)">
+                        <g id="Group-2" transform="translate(855.000000, 1057.000000)">
+                          <circle id="Oval" stroke="#009610" stroke-width="2.63999999" cx="32.5599998" cy="24.1999999"
+                            r="24.1999999"></circle>
+                          <circle id="Oval-Copy" stroke="#009610" stroke-width="1.30680001" cx="31.6799998"
+                            cy="24.6399999" r="16.7199999"></circle>
+                          <g id="Group" transform="translate(0.000000, 16.720000)">
+                            <path
+                              d="M3.51999998,0.439999998 C1.81896296,0.439999998 0.439999998,1.81896296 0.439999998,3.51999998 L0.439999998,11.4399999 C0.439999998,13.141037 1.81896296,14.5199999 3.51999998,14.5199999 L59.8399997,14.5199999 C61.5410367,14.5199999 62.9199997,13.141037 62.9199997,11.4399999 L62.9199997,3.51999998 C62.9199997,1.81896296 61.5410367,0.439999998 59.8399997,0.439999998 L3.51999998,0.439999998 Z"
+                              id="Rectangle" stroke="#009610" stroke-width="0.879999995" fill="#FFFFFF"></path>
+                            <path
+                              d="M3.16799998,1.75999999 L60.1919997,1.75999999 C60.9696166,1.75999999 61.5999997,2.39038306 61.5999997,3.16799998 L61.5999997,11.7919999 C61.5999997,12.5696169 60.9696166,13.1999999 60.1919997,13.1999999 L3.16799998,13.1999999 C2.39038306,13.1999999 1.75999999,12.5696169 1.75999999,11.7919999 L1.75999999,3.16799998 C1.75999999,2.39038306 2.39038306,1.75999999 3.16799998,1.75999999 Z"
+                              id="Rectangle-Copy-5" stroke="#009610" stroke-width="0.791999975" fill="#009610"></path>
+                            <path
+                              d="M13.1718399,11.88 L15.9491199,4.39296004 L14.4073599,4.39296004 L12.4537599,9.95808001 L10.5001599,4.39296004 L8.90559995,4.39296004 L11.6723199,11.88 L13.1718399,11.88 Z M21.5987199,11.88 L21.5987199,10.5072 L18.3673599,10.5072 L18.3673599,8.77536001 L21.2924799,8.77536001 L21.2924799,7.47648002 L18.3673599,7.47648002 L18.3673599,5.76576003 L21.5987199,5.76576003 L21.5987199,4.39296004 L16.9100799,4.39296004 L16.9100799,11.88 L21.5987199,11.88 Z M24.5238399,11.88 L24.5238399,8.99712001 L25.2841599,8.99712001 L26.7519999,11.88 L28.3782398,11.88 L26.7731199,8.81760001 C27.7551998,8.53248001 28.3676798,7.75104002 28.3676798,6.69504002 C28.3676798,5.39616003 27.4383999,4.39296004 25.9811199,4.39296004 L23.0559999,4.39296004 L23.0559999,11.88 L24.5238399,11.88 Z M25.7065599,7.74048002 L24.5238399,7.74048002 L24.5238399,5.66016003 L25.7065599,5.66016003 C26.4563199,5.66016003 26.8787199,6.07200003 26.8787199,6.70560002 C26.8787199,7.32864002 26.4563199,7.74048002 25.7065599,7.74048002 Z M31.1343998,11.88 L31.1343998,4.39296004 L29.6559998,4.39296004 L29.6559998,11.88 L31.1343998,11.88 Z M34.3129598,11.88 L34.3129598,8.96544001 L37.2169598,8.96544001 L37.2169598,7.62432002 L34.3023998,7.62432002 L34.3023998,5.77632003 L37.5759998,5.77632003 L37.5759998,4.39296004 L32.8451198,4.39296004 L32.8451198,11.88 L34.3129598,11.88 Z M40.2582398,11.88 L40.2582398,4.39296004 L38.7798398,4.39296004 L38.7798398,11.88 L40.2582398,11.88 Z M46.6575997,11.88 L46.6575997,10.5072 L43.4262398,10.5072 L43.4262398,8.77536001 L46.3513597,8.77536001 L46.3513597,7.47648002 L43.4262398,7.47648002 L43.4262398,5.76576003 L46.6575997,5.76576003 L46.6575997,4.39296004 L41.9689598,4.39296004 L41.9689598,11.88 L46.6575997,11.88 Z M50.7865597,11.88 C52.9196797,11.88 54.4931197,10.5072 54.4931197,8.14176002 C54.4931197,5.77632003 52.9302397,4.39296004 50.7971197,4.39296004 L48.1148797,4.39296004 L48.1148797,11.88 L50.7865597,11.88 Z M50.7337597,10.52832 L49.5721597,10.52832 L49.5721597,5.74464003 L50.7443197,5.74464003 C51.9692797,5.74464003 52.9830397,6.51552002 52.9830397,8.14176002 C52.9830397,9.77856001 51.9587197,10.52832 50.7337597,10.52832 Z"
+                              id="VERIFIED" stroke="#FFFFFF" stroke-width="0.5" fill="#FFFFFF" fill-rule="nonzero">
+                            </path>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- page 3 -->
+    <div class="card page3 new-page">
+      <div class="f35 mb40 bold"> Annexure A: Services </div>
+      <div class="mb40">
+        <div class="f25 bold mb15">Terms</div>
+        <div class="lines">
+          <b>Starts: </b>
+          <span class="color-light">
+            <%= contract.start_date.strftime("%Y-%m-%d") %>
+          </span>
+        </div>
+        <div class="lines">
+          <b>End: </b>
+          <span class="color-light">
+            <%= contract.end_date.present? ? contract.end_date.strftime("%Y-%m-%d") : "" %>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="mb40">
+      <div class="f25 bold mb15">Billing Schedule</div>
+        <div class="border-bottom-grey pb10"> Contractor bills Client <b><%= contract.billing.titleize %> <%= contract.deposite_required == "true" ? "+ Deposit." : "" %>
+          </b>
+        </div>
+    </div>
+
+    <% if contract.deposite_required == "true" %>
+      <div class="mb40">
+        <div class="f15 bold mb15">
+          Deposit
+          <span class="fr bold">
+            <% if contract.deposite_type == "rupee" %>
+              <img src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png" class="h12 v-baseline">
+            <% end %>
+            <%= contract.deposite_amt %>
+            <% if contract.deposite_type == "percentage" %>
+              %
+            <% end %>
+          </span>
+        </div>
+        <div class="border-bottom-grey pb10">
+          Contractor bills Client Monthly + Deposit.
+        </div>
+      </div>
+    <% end %>
+
+    <div>
+      <div class="f25 bold mb15 capitalize"> 
+        Billing <%= contract.billing.titleize %> 
+        <span class="fr bold f20">
+          <img class="h15" src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png">
+            <%= contract.total_amount.to_f %>
+        </span>
+      </div>
+      <div class="pb10"><%= pdf_terms[:k5] %></div>
+      
+      <% contract.items.each do |item| %>
+        <div class="lines">
+          <div class="bold mb10"> 
+            <%= item.description %> 
+            <span class="fr bold">
+              <img class="h12 v-baseline" src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png">
+              <%= item.total_cost %>
+            </span>
+          </div>
+          <div>
+            <img class="h12 v-baseline" src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png">
+            <%= item.cost_per %> - 
+            <% if item.cost_on == "fixed_price" %>
+              Flat Fee
+            <% elsif item.cost_on == "per_hour" %>
+              Per Hour x <b><%= item.quantity %></b>
+            <% elsif item.cost_on == "unit" %>
+              Per Unit x <b><%= item.quantity %></b>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+    <% if contract.terms_by == "dustbin" %>
+      <!-- page 4 -->
+      <div class="card page4 new-page" style="margin-bottom: 0;">
+        <div class="f35 mb25 bold"> Annexure B: Terms </div>
+        <div class="mb25">
+          <div class="color-default f16">
+            <div class="mb10 f20 bold">Acceptances</div>
+            <div class="mb10">
+              <%= pdf_terms[:k7] %>
+            </div>
+          </div>
+          <div class="color-default f16 mb30"> 
+            <%= pdf_terms[:k8] %>
+          </div>
+        </div>
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Warranty</div>
+            <div class="mb10">
+              <%= pdf_terms[:k9] %>
+            </div>
+            <div class="mb10">
+              <%= pdf_terms[:k10] %>
+            </div>
+            <div class="mb30">
+              <%= pdf_terms[:k11] %>
+            </div>
+          </div>
+        </div>
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Confidentiality and Non-Disclosure</div>
+            <div class="mb10">
+              <%= pdf_terms[:k12] %>
+            </div>
+            <div class="mb10">
+              <%= pdf_terms[:k13] %>
+            </div>
+            <div class="mb30">
+              <%= pdf_terms[:k14] %>
+            </div>
+          </div>
+        </div>
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Ownership and License</div>
+            <% if pdf_terms_decision[:made_of_hire] %>
+              <div class="mb10">
+                <%= pdf_terms[:k15] %>
+              </div>
+              <div class="mb10">
+                <%= pdf_terms[:k16] %>
+              </div>
+              <div class="mb30">
+                <%= pdf_terms[:k17] %>
+              </div>
+            <% end %>
+            <% if pdf_terms_decision[:retain_ownership_and_license] %>
+              <div class="mb10">
+                <%= pdf_terms[:k18] %>
+              </div>
+              <div class="mb10">
+                <%= pdf_terms[:k19] %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        <div class="mb30">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Non Solicit</div>
+            <div class="mb30">
+              <%= pdf_terms[:k20] %>
+            </div>
+          </div>
+        </div>
+
+        <% if pdf_terms_decision[:add_non_compete] == "YES" %>
+          <div class="mb20">
+            <div class="color-default f15">
+              <div class="mb15 f18 bold">Non compete</div>
+              <div class="mb10 italic" style="color: #d8a71a;">
+                <%= pdf_terms[:k21] %>
+              </div>
+              <div>
+                <%= pdf_terms[:k22] %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="mb30">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Relationship of Parties</div>
+            <div class="mb30">
+              <%= pdf_terms[:k23] %>
+            </div>
+          </div>
+        </div>
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Term &amp; Termination</div>
+            <div class="mb10"> <%= pdf_terms[:k24]%> <b><%= pdf_terms_decision[:project_termination]%></b> <%= pdf_terms[:k25] %>
+            </div>
+            <div class="mb10">
+              <%= pdf_terms[:k26] %>
+            </div>
+            <div class="mb10">
+              <%= pdf_terms[:k27] %>
+            </div>
+            <div class="mb30">
+              <%= pdf_terms[:k28] %>
+            </div>
+          </div>
+        </div>
+
+        <% if pdf_terms_decision[:cancellation_fee] == "YES" %>
+          <div class="mb20">
+            <div class="color-default f15">
+              <div class="mb15 f18 bold">Cancellation policy</div>
+              <div>
+                <%= pdf_terms[:k29] %>
+                <% if pdf_terms_decision[:cancellation_fee_currecy] == "Rupee" %>
+                  <img src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png" class="h12 v-baseline">
+                <% end %>
+                
+                <b>
+                  <%= pdf_terms_decision[:cancellation_fee_value1] %>
+                  <% if pdf_terms_decision[:cancellation_fee_currecy] == "Percentage" %>
+                    %
+                  <% end %>
+                </b>.
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Payment Terms</div>
+            <div class="mb10">
+              <%= pdf_terms[:k30] %>
+            </div>
+            <div class="mb30"> <%= pdf_terms[:k31] %> <b><%= pdf_terms_decision[:payment_term] %></b> <%= pdf_terms[:k32] %>
+            </div>
+          </div>
+        </div>
+        <% if pdf_terms_decision[:late_payment_fee] == "YES" %>
+          <div class="mb20">
+            <div class="color-default f16">
+              <div class="mb15 f20 bold">Late Payment</div>
+              <div class="mb10">
+                <%= pdf_terms[:k33] %>
+                <% if pdf_terms_decision[:late_payment_fee_currecy] == "Rupee" %>
+                  <img class="h12 v-baseline" src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png">
+                <% end %>
+                <b>
+                  <%= pdf_terms_decision[:late_payment_fee_value1] %>
+                  <% if pdf_terms_decision[:late_payment_fee_currecy] == "Percentage" %>
+                    %
+                  <% end %>
+                </b> <%= pdf_terms[:k34] %>
+              </div>
+              <div class="mb30">
+                <%= pdf_terms[:k35] %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <% if contract.deposite_required == "true" %>
+          <div class="mb20">
+            <div class="color-default f15">
+              <div class="mb15 f18 bold">Deposite</div>
+              <div>
+                <%= pdf_terms[:k36] %>
+                <b>
+                  <%= contract.deposite_amt %> <%= contract.deposite_type == "percentage" ? "%" : "INR" %>
+                </b>
+                <%= pdf_terms[:k37] %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Expense Reimbursement </div>
+            <div class="mb30"> <%= pdf_terms[:k38] %> <b><%= pdf_terms_decision[:project_termination] %></b> <%= pdf_terms[:k39] %>
+            </div>
+          </div>
+        </div>
+
+        <% if pdf_terms_decision[:revision_number] == "YES" %>
+          <div class="mb20">
+            <div class="color-default f15">
+              <div class="mb15 f18 bold">Feedback</div>
+              <div>
+                <%= pdf_terms[:k40] %>
+                <b><%= pdf_terms_decision[:revision_number_value1]%></b>
+                <%= pdf_terms[:k41] %>
+                <b><%= pdf_terms_decision[:revision_number_value1]%></b>
+                <%= pdf_terms[:k42] %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Charges</div>
+            <div class="mb30">
+              <%= pdf_terms[:k43] %>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Indemnification and limitation of liability</div>
+            <div class="mb10">
+              <%= pdf_terms[:k44] %>
+            </div>
+            <div class="mb10">
+              <%= pdf_terms[:k45] %>
+            </div>
+            <div class="mb30">
+              <%= pdf_terms[:k46] %>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Right to Authorship Credit </div>
+            <% if pdf_terms_decision[:retain_right] == "YES" %>
+              <div class="mb10">
+                <%= pdf_terms[:k47] %>
+              </div>
+              <div class="mb10">
+                <%= pdf_terms[:k48] %>
+              </div>
+              <div class="mb30">
+                <%= pdf_terms[:k49] %>
+              </div>
+            <% end %>
+
+            <% if pdf_terms_decision[:retain_right] == "NO" %>
+              <div class="mb10">
+                <%= pdf_terms[:k50] %>
+              </div>
+              <div class="mb10">
+                <%= pdf_terms[:k51] %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Governing law and dispute resolution</div>
+            <div class="mb10">
+              <%= pdf_terms[:k52] %>
+            </div>
+            <div class="mb30">
+              <%= pdf_terms[:k53] %>
+            </div>
+          </div>
+        </div>
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Force Majeure</div>
+            <div class="mb30">
+              <%= pdf_terms[:k54] %>
+            </div>
+          </div>
+        </div>
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Notices</div>
+            <div class="mb30">
+              <%= pdf_terms[:k55] %>
+            </div>
+          </div>
+        </div>
+
+        <% if pdf_terms_decision[:harassment] == "YES" %>
+          <div class="mb20">
+            <div class="color-default f15">
+              <div class="mb15 f18 bold">Appropriate Conduct</div>
+              <div>
+                <%= pdf_terms[:k56] %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Miscellaneous</div>
+            <div class="mb30">
+              <%= pdf_terms[:k57] %>
+            </div>
+          </div>
+        </div>
+      
+        <div class="mb20">
+          <div class="color-default f16">
+            <div class="mb15 f20 bold">Entire Contract</div>
+            <div class="mb30">
+              <%= pdf_terms[:k58] %>
+            </div>
+          </div>
+        </div>
+        
+        <% if pdf_terms_decision[:annotations] == "YES" %>
+          <div class="mb20">
+            <div class="color-default f15">
+              <div class="mb15 f18 bold">Alterations</div>
+              <div>
+                <%= pdf_terms_decision[:annotations_value1]%>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="card page4" style="margin-bottom: 0;">
+        <div class="f30 mb25 bold">
+          Annexure B: Terms
+        </div>
+        <div class="mb20">
+          <div class="color-default f15">
+            <%= contract.term.data_html.html_safe %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

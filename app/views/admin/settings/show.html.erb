@@ -1,0 +1,26 @@
+<div class="panel-group">
+	<div class="panel panel-default">
+		<div class="panel-heading">Rule Details For <b><%= @rule.for_class %></b></div>
+		<div class="panel-body">
+			<p>
+				<strong>Name :</strong><%= @rule.text %>
+			<p>
+
+			<p>
+				<strong>Input value :</strong><%= @rule.input_values %>
+			<p>
+
+			<p>
+				<strong>Selected :</strong><%= @rule.selected %>
+			<p>
+
+			<p>
+				<strong>Input type :</strong><%= @rule.input_type %>
+			<p>
+		</div>
+		<div class="panel-footer">
+			<%= link_to "Back", admin_settings_path, class: "btn btn-default"%>
+		</div>		
+	</div>
+</div>
+

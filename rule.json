@@ -1,0 +1,154 @@
+{
+	"rule":[
+		{
+			"key": "OWNER_RIGHTS",
+			"text": "Ownership rights",
+			"input_values": "My work will be \"made of hire\" owned by my client,I will \"retain ownership and license\" my work to client",
+			"selected": "My work will be \"made of hire\" owned by my client",
+			"input_type": "Dropdown",
+			"for_class": "Contract",
+			"sort_order": "1"
+
+		},
+		{
+			"key": "RETAIN_RIGHT",
+			"text": "Retain right to include work attribution in your portfolio ?",
+			"input_values": "YES,NO",
+			"selected": "YES",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "2"
+
+		},
+		{
+			"key": "PAYMENT_TERM",
+			"text": "Payment terms",
+			"input_values": "7 Days,15 Days,30 Days",
+			"selected": "30 Days",
+			"input_type": "Dropdown",
+			"for_class": "Contract",
+			"sort_order": "3"
+
+		},
+		{
+			"key": "LATE_PAYMENT_FEE",
+			"text": "Late payment fee",
+			"input_values": "YES,NO",
+			"selected": "YES",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "4",
+			"sub_rules_attributes":[
+				{
+					"key": "LATE_FEES",
+					"key_types": "Percentage,Rupee",
+					"default_key_type": "Rupee",
+					"text": "Late fees",
+					"input_type": "Text"
+				}
+			]
+
+		},
+		{
+			"key": "PROJECT_TERMINATION",
+			"text": "Project termination notice period",
+			"input_values": "1 Week,2 Week,3 Week",
+			"selected": "1 Week",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "5"
+
+		},
+		{
+			"key": "CANCELLATION_FEE",
+			"text": "Add cancellation fee amount?",
+			"input_values": "YES,NO",
+			"selected": "NO",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "6",
+			"sub_rules_attributes":[
+				{
+					"key": "CANCELLATION_AMOUNT",
+					"key_types": "Percentage,Rupee",
+					"default_key_type": "Rupee",
+					"text": "Cancellation Amount",
+					"input_type": "Text"
+				}
+			]
+
+		},
+		{
+			"key": "REVISION_REQUEST",
+			"text": "Limit number of revision request?",
+			"input_values": "YES,NO",
+			"selected": "NO",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "7"
+
+		},
+		{
+			"key": "ADD_NON_COMPETE",
+			"text": "Add Non-compete",
+			"input_values": "YES,NO",
+			"selected": "NO",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "8"
+
+		},
+		{
+			"key": "EXPIRATION_DATE",
+			"text": "Expiration date",
+			"input_type": "Date",
+			"for_class": "Contract",
+			"sort_order": "9"
+
+		},
+		{
+			"key": "HARASSAMENT",
+			"text": "Add sexual harassament clause?",
+			"input_values": "YES,NO",
+			"selected": "YES",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "10"
+
+		},
+		{
+			"key": "ANNOTATIONS",
+			"text": "Annotations & Alterations",
+			"input_values": "YES,NO",
+			"selected": "NO",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "11",
+			"sub_rules_attributes":[
+				{
+					"key": "ANNOTATIONS_NOTE",
+					"text": "Note|If you need to make changes, make sure that it doesn’t conflict with other statements in the contract. We recommend to seek professional legal help",
+					"input_type": "Text"
+				}
+			]
+
+		},
+		{
+			"key": "REVISION_NUMBER",
+			"text": "Feedback",
+			"input_values": "YES,NO",
+			"selected": "NO",
+			"input_type": "Radio",
+			"for_class": "Contract",
+			"sort_order": "12",
+			"sub_rules_attributes":[
+				{
+					"key": "NUMBER_DETAILS",
+					"text": "Number",
+					"input_type": "Text"
+				}
+			]
+
+		}
+	]
+}

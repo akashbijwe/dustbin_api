@@ -1,0 +1,12 @@
+<div class="panel-group">
+	<div class="panel panel-default">
+		<div class="panel-heading"><b>Edit Payment Gateway</b></div>
+		<div class="panel-body">
+			<%= form_for @gateway, url: admin_payment_gateway_path, method: :put do |f| %>
+				<%= render partial: 'form', locals: {f: f, gateway: @gateway} %>
+				<%= f.submit 'Update', class: "btn btn-primary" %>
+				<%= link_to 'Back', admin_payment_gateways_path, class: 'btn btn-default' %>
+			<% end %>
+		</div>
+	</b>
+</div>

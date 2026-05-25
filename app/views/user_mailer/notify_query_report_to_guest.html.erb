@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    @media only screen and (max-width:512px) {
+      .bg {
+        background-color: #fff !important;
+        padding: 0 0 45px 0 !important;
+      }
+
+      .padding {
+        padding: 25px !important;
+      }
+    }
+  </style>
+</head>
+
+<body style="font-family: 'Lato', sans-serif; padding:0; margin: 0;">
+
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#F2F2F2"
+    style="color: #1e1e1e; font-family:'Lato',sans-serif; padding: 10% 0;" class="bg">
+    <tbody>
+      <tr>
+        <td align="center" valign="top">
+          <table width="512" style="max-width: 512px;width: inherit;">
+            <tr>
+              <td>
+
+                <table border="0" width="100%" cellpadding="0" cellspacing="0" align="center" style="width: 100%;">
+                  <tbody>
+                    <tr>
+                      <td bgcolor="#FFFFFF" class="padding" style="padding: 45px 50px">
+                        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <a href="http://dustbin.work">
+                                  <img
+                                    src="https://res.cloudinary.com/dustbin-llp/image/upload/v1592299665/mailers/static/logo_z6dljn.png"
+                                    style="height: 20px;">
+                                </a>
+                                <div style="padding-top: 50px; font-size: 25px; font-weight: 400; ">
+                                  Query Submitted!
+                                </div>
+                                <div
+                                  style="color: #686868; padding-top: 40px; padding-bottom: 10px;font-size: 13px;  line-height: 1.54; width: 270px">
+                                  <div style="margin-bottom: 20px">
+                                    Hey <%= @query.name %>,
+                                  </div>
+                                  <div style="margin-bottom: 20px">
+                                    Your query has been successfully submitted. Our executive will get in touch with you. Your Ticket ID is #<%= @query.ticket_id %>
+                                  </div>
+                                  <div style="margin-bottom: 20px">
+                                    <div
+                                      style="margin-left: 20px; border-left: 3px solid #e88873; padding: 5px 10px; width: 70%;">
+                                      <div style="font-style: italic; font-weight: 10px;">
+                                        <%= @query.message %>
+                                        <div style="margin-top: 10px;">
+                                          <%= @query.created_at.strftime("%mth %B, %Y") %>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div style="margin-bottom: 20px">
+                                    For more information email us at
+                                    <a href="mailto: support@dustbin.work"
+                                      style="color: #23dac6; text-decoration: none;">
+                                      support@dustbin.work
+                                    </a>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <table width="100%" border="0" cellpadding="0" cellspacing="0" align="center">
+                  <tbody>
+                    <tr>
+                      <td style="padding-top:70px">
+                        <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center">
+                          <tbody>
+                            <tr>
+                              <td align="center"
+                                style="font-family:'lato',sans-serif;font-size:12px;line-height:16px;color:#3c4043; text-align: center;">
+                                <div style="margin-bottom: 20px;">
+                                  <a href="mailto:support@dustbin.work"
+                                    style="margin-right: 20px; text-decoration: none;">
+                                    <img
+                                      src="https://res.cloudinary.com/dustbin-llp/image/upload/v1592300122/mailers/static/email_tlx6dm.png">
+                                  </a>
+                                  <a href="https://www.instagram.com/dustbin.work/"
+                                    style="margin-right: 20px; text-decoration: none">
+                                    <img
+                                      src="https://res.cloudinary.com/dustbin-llp/image/upload/v1592300122/mailers/static/instagram_geejee.png">
+                                  </a>
+                                  <a href="https://www.linkedin.com/company/dustbinwork/" style="text-decoration: none">
+                                    <img
+                                      src="https://res.cloudinary.com/dustbin-llp/image/upload/v1592300122/mailers/static/linkedin_vzkufz.png">
+                                  </a>
+                                </div>
+                                <div style="font-size: 12px;">
+                                  <a href="https://medium.com/@dustbin.work"
+                                    style="margin-right: 5px; text-decoration: none; color: #a6a6b1;">
+                                    Our Blog
+                                  </a>
+                                  <span style="color: #a6a6b1; font-size: 5px; vertical-align: text-top;">&#9864;</span>
+                                  <a href="#"
+                                    style="margin-right: 5px; margin-left: 5px; text-decoration: none; color: #a6a6b1;display: none;">
+                                    Unsubscribe
+                                  </a>
+                                  <a href="https://dustbin.work/terms"
+                                    style="margin-right: 5px; margin-left: 5px; text-decoration: none; color: #a6a6b1;">
+                                    Terms
+                                  </a>
+                                  <span style="color: #a6a6b1; font-size: 5px; vertical-align: text-top;">&#9864;</span>
+                                  <a href="https://dustbin.work/privacy"
+                                    style="margin-left: 5px; text-decoration: none; color: #a6a6b1;">
+                                    Policies
+                                  </a>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+
+</html>

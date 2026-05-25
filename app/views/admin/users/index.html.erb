@@ -1,0 +1,31 @@
+<h2>Users</h2>
+<div class="table-responsive">
+	<table class="table">
+		<tr>
+			<th>User ID</th>
+			<th>Full Name</th>
+			<th>Email</th>
+			<th>Role</th>
+			<th>Provider</th>
+			<th width="25%">Action</th>
+		</tr>
+		<% @users.each do |user| %>
+			<tr>
+				<td><b class="text-info"><%= user.id %></b></td>
+				<td><%= user.full_name %></td>
+				<td><%= user.email %></td>
+				<td><%= user.role.to_s.titleize %></td>
+				<td><%= user.provider %></td>
+				<td>
+					<% id = user.slug.present? ? user.slug : user.id %>
+					<%= link_to "View", admin_user_path(id), class: "btn btn-sm btn-block btn-default" %>
+				</td>
+			</tr>
+		<% end %>
+		<tr>
+			<td colspan="6">
+				<%= will_paginate @users , renderer: BootstrapPagination::Rails %>
+			</td>
+		</tr>
+	</table>
+</div>

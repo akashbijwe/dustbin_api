@@ -1,0 +1,18 @@
+databases:
+  - name: Dustbin_PG
+    databaseName: dustbin_db_20230515
+    user: dustbin_user
+
+services:
+  - type: web
+    name: Dustbin
+    env: ruby
+    buildCommand: "./bin/render-build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dustbin_db_20230515
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false

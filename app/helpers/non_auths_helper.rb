@@ -1,0 +1,2 @@
+module NonAuthsHelper
+end

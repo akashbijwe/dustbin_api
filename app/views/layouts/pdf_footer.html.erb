@@ -1,0 +1,64 @@
+<html>
+
+<head>
+  <script>
+    function number_pages() {
+      var vars = {};
+      var x = document.location.search.substring(1).split('&');
+      for (var i in x) { var z = x[i].split('=', 2); vars[z[0]] = decodeURIComponent(z[1]); }
+      var x = ['frompage', 'topage', 'page', 'webpage', 'section', 'subsection', 'subsubsection'];
+      for (var i in x) {
+        var y = document.getElementsByClassName(x[i]);
+        for (var j = 0; j < y.length; ++j) y[j].textContent = vars[x[i]];
+      }
+    }
+  </script>
+  <style>
+    .footer-container {
+      padding: 90px 0 0 0;
+    }
+
+    .footer {
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      padding: 2px 0;
+      background-color: #4c567e;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .footer img {
+      height: 20px;
+      margin-top: 15px;
+      margin-bottom: -12px;
+    }
+
+    .page {
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body onload="number_pages()">
+  <div class="footer-container">
+    <div class="footer">
+      <table width="100%">
+        <tr>
+          <td width="75%" style="text-align: left; padding-left: 5%;">
+            <img src="https://res.cloudinary.com/dustbin-llp/image/upload/v1592299665/mailers/static/logo2_grrnwj.png">
+            <p>
+              Created With love, Created with dustbin.work
+            </p>
+          </td>
+          <td width="25%" style="text-align: right; padding-right: 5%; font-size: 17px;">
+            Page <span class="page"></span> of <span class="topage"></span>
+          </td>
+        </tr>
+      </table>
+
+    </div>
+  </div>
+</body>
+
+</html>

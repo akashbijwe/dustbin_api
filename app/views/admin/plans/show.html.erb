@@ -1,0 +1,76 @@
+<div class="panel-group">
+	<div class="panel panel-default">
+		<div class="panel-heading">Plan : <%= @plan.name.titleize %></b></div>
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-sm-3">
+					<strong>Name : </strong>	
+				</div>
+				<div class="col-sm-9">
+					<%= @plan.name.titleize %>	
+				</div>
+				
+			</div>
+			<div class="row">
+				<div class="col-sm-3">
+					<strong>Package Type : </strong>	
+				</div>
+				<div class="col-sm-9">
+					<%= @plan.pack_type.titleize %>	
+				</div>
+				
+			</div>
+			<div class="row">
+				<div class="col-sm-3">
+					<strong>Currency : </strong>	
+				</div>
+				<div class="col-sm-9">
+					<%= @plan.price_unit.upcase %>	
+				</div>
+				
+			</div>
+			<div class="row">
+				<div class="col-sm-3">
+					<strong>Base Price : </strong>	
+				</div>
+				<div class="col-sm-9">
+					<%= @plan.price %>	
+				</div>
+				
+			</div>
+			<div class="row">
+				<div class="col-sm-3">
+					<strong>Contract Count : </strong>	
+				</div>
+				<div class="col-sm-9">
+					<%= @plan.contract_count %>	
+				</div>
+				
+			</div>
+			<div class="row">
+				<div class="col-sm-3">
+					<strong>Expiry : </strong>	
+				</div>
+				<div class="col-sm-9">
+					<%= @plan.expiry.titleize %>	
+				</div>
+				
+			</div>
+			<div class="row">
+				<div class="col-sm-3">
+					<strong>Expiry Unit : </strong>	
+				</div>
+				<div class="col-sm-9">
+					<%= @plan.expiry_unit.titleize %>	
+				</div>
+				
+			</div>
+		</div>
+		<div class="panel-footer">
+			<%= link_to "Back", admin_plans_path, class: "btn btn-default"%>
+			<%= link_to "Edit", edit_admin_plan_path, class: "btn btn-success"%>
+			<%= link_to "Delete", admin_plan_path, method: :delete, class: "btn btn-danger"%>
+		</div>		
+	</div>
+</div>
+

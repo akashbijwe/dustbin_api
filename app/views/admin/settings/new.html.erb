@@ -1,0 +1,11 @@
+<div class="panel-group">
+	<div class="panel panel-default">
+		<div class="panel-heading"><b>New Rule</b></div>
+		<div class="panel-body">
+			<%= nested_form_for @rule, url: admin_settings_path, method: :post do |f| %>
+				<%= render partial: 'form', locals: {f: f} %>
+				<%= f.submit 'Save', class: "btn btn-primary" %>
+			<% end %>
+		</div>
+	</b>
+</div>

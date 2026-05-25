@@ -1,0 +1,1368 @@
+<title>
+  invoice-<%= client.business_name.to_s.gsub(" ", " -") %>-dustbin-work
+</title>
+<style>
+  * {
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 0.75px;
+  }
+
+  .row::after,
+  .clearfix:after {
+    display: block;
+    clear: both;
+    content: "";
+  }
+
+  .contract {
+    padding: 0 10%;
+  }
+
+  .signprt {
+    position: relative;
+  }
+
+  .signprt:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .sign-box {
+    min-height: 100px;
+    margin-bottom: 5px;
+    padding: 35px 0 0 0;
+    text-align: center;
+  }
+
+  .sign-box img {
+    max-height: 70px;
+    max-width: 100%;
+  }
+
+  .name-date {
+    border-bottom: solid 1px #f2f2f2;
+    padding-bottom: 7px;
+    margin-bottom: 7px;
+  }
+
+  .verified {
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border: solid 1px rgba(91, 187, 101, 0.19);
+    background-color: rgba(0, 150, 16, 0.03);
+    padding: 20px;
+    color: #009610;
+  }
+
+  .verified svg {
+    height: 40px;
+  }
+
+  .lines {
+    padding: 15px 0;
+    border-top: solid 1px #eceef3;
+  }
+
+  .lines:last-child {
+    border-bottom: solid 1px #eceef3;
+  }
+
+  .history {
+    padding: 30px;
+    background-color: #f7f9fa;
+  }
+
+  .history .status {
+    border-radius: 17.5px;
+    border: solid 1px #cde2ec;
+    padding: 5px 10px;
+    width: max-content;
+    display: inline-block;
+  }
+
+  .history .status .circle {
+    width: 8px;
+    height: 8px;
+    background-color: #009d35;
+    border-radius: 50%;
+    margin-right: 7px;
+    display: inline-block;
+  }
+
+  .new-page {
+    page-break-before: always;
+  }
+
+
+  .draft,
+  .inprogress {
+    background-color: #e8c573;
+  }
+
+  .sent {
+    background-color: #73e881;
+  }
+
+  .in-review,
+  .approved {
+    background-color: #44bdca;
+  }
+
+  .proposed {
+    background-color: #696ab3;
+  }
+
+  .rejected {
+    background-color: #f20d6d;
+  }
+
+  .col-1 {
+    width: 8.333333333333332%;
+    float: left;
+  }
+
+  .col-2 {
+    width: 16.666666666666664%;
+    float: left;
+  }
+
+  .col-2-5 {
+    width: 20.83%;
+    float: left;
+  }
+
+  .col-3 {
+    width: 25%;
+    float: left;
+  }
+
+  .col-4 {
+    width: 33.33333333333333%;
+    float: left;
+  }
+
+  .col-5 {
+    width: 41.66666666666667%;
+    float: left;
+  }
+
+  .col-6 {
+    width: 50%;
+    float: left;
+  }
+
+  .col-7 {
+    width: 58.333333333333336%;
+    float: left;
+  }
+
+  .col-8 {
+    width: 66.66666666666666%;
+    float: left;
+  }
+
+  .col-9 {
+    width: 75%;
+    float: left;
+  }
+
+  .col-10 {
+    width: 83.33333333333334%;
+    float: left;
+  }
+
+  .col-11 {
+    width: 91.66666666666666%;
+    float: left;
+  }
+
+  .col-12 {
+    width: 100%;
+    float: left;
+  }
+
+
+  a {
+    text-decoration: none;
+    color: #1e1e1e;
+  }
+
+  a:hover {
+    text-decoration: none;
+    color: #1e1e1e;
+  }
+
+  .bold {
+    font-family: "Lato", sans-serif;
+    font-weight: bold;
+  }
+
+  .light {
+    font-family: "Lato", sans-serif;
+    font-weight: 300;
+  }
+
+  .color-default {
+    color: #1e1e1e;
+  }
+
+  .color-light {
+    color: #666;
+  }
+
+  .color-extra-light {
+    color: 637281;
+  }
+
+  .color-extra-light2 {
+    color: #8a92a2;
+  }
+
+  .color-extra-light4 {
+    color: #4d5963;
+  }
+
+  .color-extra-light3 {
+    opacity: 0.8;
+    color: #1e1e1e;
+  }
+
+  .color-white {
+    color: #fff;
+  }
+
+  .color-success {
+    color: #28a745;
+  }
+
+  .color-primary {
+    color: #1e1e1e;
+  }
+
+  .color-secondary {
+    color: #23dac6;
+  }
+
+  .color-third {
+    color: #2e78dd;
+  }
+
+  .color-grey1 {
+    color: #ffffff;
+    opacity: 0.2;
+  }
+
+  .color-grey2 {
+    color: #ffffff;
+    opacity: 0.8;
+  }
+
+  .color-grey3 {
+    color: #ffffff;
+    opacity: 0.7;
+  }
+
+  .color-red {
+    color: rgb(217, 87, 103);
+  }
+
+  .bg-white {
+    background-color: #fff;
+  }
+
+  .bg-primary {
+    background-color: #1e1e1e !important;
+  }
+
+  .bg-secondary {
+    background-color: #23dac6;
+  }
+
+  .bg-third {
+    background-color: #2e78dd;
+  }
+
+  .bg-grey1 {
+    background-color: #fcfcfb;
+  }
+
+  .link,
+  a.link:not([href]),
+  a.link:not([href]):not([tabindex]),
+  .link:hover {
+    color: #2e78dd;
+  }
+
+  .link2,
+  .link2:hover {
+    color: #23dac6;
+  }
+
+  .pointer {
+    cursor: pointer;
+  }
+
+  .text {
+    cursor: text;
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+
+  .capitalize {
+    text-transform: capitalize;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .left {
+    text-align: left;
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  .justify {
+    text-align: justify;
+  }
+
+  .initial {
+    text-align: initial;
+  }
+
+  .m-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .none {
+    display: none;
+  }
+
+  .none-imp {
+    display: none !important;
+  }
+
+  .block {
+    display: block;
+  }
+
+  .inline {
+    display: inline;
+  }
+
+  .inline-block {
+    display: inline-block;
+  }
+
+  .visible {
+    visibility: visible;
+  }
+
+  .visible-n {
+    visibility: hidden;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .w0 {
+    width: 0;
+  }
+
+  .w50 {
+    width: 50%;
+  }
+
+  .w75 {
+    width: 75%;
+  }
+
+  .w100 {
+    width: 100%;
+  }
+
+  /*********** Padding classes **********/
+  .p0 {
+    padding: 0;
+  }
+
+  .p5 {
+    padding: 5px;
+  }
+
+  .p10 {
+    padding: 10px;
+  }
+
+  .p15 {
+    padding: 15px;
+  }
+
+  .p20 {
+    padding: 20px;
+  }
+
+  .p25 {
+    padding: 25px;
+  }
+
+  .p30 {
+    padding: 30px;
+  }
+
+  .p35 {
+    padding: 35px;
+  }
+
+  .p40 {
+    padding: 40px;
+  }
+
+  .p45 {
+    padding: 45px;
+  }
+
+  .p50 {
+    padding: 50px;
+  }
+
+  .p1vw {
+    padding: 1vw;
+  }
+
+  .p15 {
+    padding: 1.5vw;
+  }
+
+  .p2vw {
+    padding: 2vw;
+  }
+
+  .p2-5vw {
+    padding: 2.5vw;
+  }
+
+  .p3vw {
+    padding: 3vw;
+  }
+
+  .p3-5vw {
+    padding: 3.5vw;
+  }
+
+  .pl0 {
+    padding-left: 0;
+  }
+
+  .pl5 {
+    padding-left: 5px;
+  }
+
+  .pl10 {
+    padding-left: 10px;
+  }
+
+  .pr30 {
+    padding-left: 12.5px;
+  }
+
+  .pl15 {
+    padding-left: 15px;
+  }
+
+  .pl20 {
+    padding-left: 20px;
+  }
+
+  .pl25 {
+    padding-left: 25px;
+  }
+
+  .pl30 {
+    padding-left: 30px;
+  }
+
+  .pl35 {
+    padding-left: 35px;
+  }
+
+  .pl40 {
+    padding-left: 40px;
+  }
+
+  .pl45 {
+    padding-left: 45px;
+  }
+
+  .pl50 {
+    padding-left: 50px;
+  }
+
+  .pl1vw {
+    padding-left: 1vw;
+  }
+
+  .pl2vw {
+    padding-left: 2vw;
+  }
+
+  .pl3vw {
+    padding-left: 3vw;
+  }
+
+  .pl4vw {
+    padding-left: 4vw;
+  }
+
+  .pl5vw {
+    padding-left: 5vw;
+  }
+
+  .pl6vw {
+    padding-left: 6vw;
+  }
+
+  .pl7vw {
+    padding-left: 7vw;
+  }
+
+  .pr0 {
+    padding-right: 0;
+  }
+
+  .pr5 {
+    padding-right: 5px;
+  }
+
+  .pr10 {
+    padding-right: 10px;
+  }
+
+  .pr30 {
+    padding-right: 12.5px;
+  }
+
+  .pr15 {
+    padding-right: 15px;
+  }
+
+  .pr20 {
+    padding-right: 20px;
+  }
+
+  .pr25 {
+    padding-right: 25px;
+  }
+
+  .pr30 {
+    padding-right: 30px;
+  }
+
+  .pr35 {
+    padding-right: 35px;
+  }
+
+  .pr40 {
+    padding-right: 40px;
+  }
+
+  .pr45 {
+    padding-right: 45px;
+  }
+
+  .pr50 {
+    padding-right: 50px;
+  }
+
+  .pr1vw {
+    padding-right: 1vw;
+  }
+
+  .pr2vw {
+    padding-right: 2vw;
+  }
+
+  .pr3vw {
+    padding-right: 3vw;
+  }
+
+  .pr4vw {
+    padding-right: 4vw;
+  }
+
+  .pr5vw {
+    padding-right: 5vw;
+  }
+
+  .pr6vw {
+    padding-right: 6vw;
+  }
+
+  .pr7vw {
+    padding-right: 7vw;
+  }
+
+  .pt0 {
+    padding-top: 0;
+  }
+
+  .pt5 {
+    padding-top: 5px;
+  }
+
+  .pt8 {
+    padding-top: 8px;
+  }
+
+  .pt10 {
+    padding-top: 10px;
+  }
+
+  .pt15 {
+    padding-top: 15px;
+  }
+
+  .pt20 {
+    padding-top: 20px;
+  }
+
+  .pt25 {
+    padding-top: 25px;
+  }
+
+  .pt30 {
+    padding-top: 30px;
+  }
+
+  .pt35 {
+    padding-top: 35px;
+  }
+
+  .pt40 {
+    padding-top: 40px;
+  }
+
+  .pt45 {
+    padding-top: 45px;
+  }
+
+  .pt50 {
+    padding-top: 50px;
+  }
+
+  .pt1vh {
+    padding-top: 1vh;
+  }
+
+  .pt2vh {
+    padding-top: 2vh;
+  }
+
+  .pt3vh {
+    padding-top: 3vh;
+  }
+
+  .pt4vh {
+    padding-top: 4vh;
+  }
+
+  .pt5vh {
+    padding-top: 5vh;
+  }
+
+  .pt6vh {
+    padding-top: 6vh;
+  }
+
+  .pt7vh {
+    padding-top: 7vh;
+  }
+
+  .pb0 {
+    padding-bottom: 0;
+  }
+
+  .pb5 {
+    padding-bottom: 5px;
+  }
+
+  .pb10 {
+    padding-bottom: 10px;
+  }
+
+  .pb15 {
+    padding-bottom: 15px;
+  }
+
+  .pb20 {
+    padding-bottom: 20px;
+  }
+
+  .pb25 {
+    padding-bottom: 25px;
+  }
+
+  .pb30 {
+    padding-bottom: 30px;
+  }
+
+  .pb35 {
+    padding-bottom: 35px;
+  }
+
+  .pb40 {
+    padding-bottom: 40px;
+  }
+
+  .pb45 {
+    padding-bottom: 45px;
+  }
+
+  .pb50 {
+    padding-bottom: 50px;
+  }
+
+  .pb1vh {
+    padding-bottom: 1vh;
+  }
+
+  .pb2vh {
+    padding-bottom: 2vh;
+  }
+
+  .pb3vh {
+    padding-bottom: 3vh;
+  }
+
+  .pb4vh {
+    padding-bottom: 4vh;
+  }
+
+  .pb5vh {
+    padding-bottom: 5vh;
+  }
+
+  .pb6vh {
+    padding-bottom: 6vh;
+  }
+
+  .pb7vh {
+    padding-bottom: 7vh;
+  }
+
+  /*********** END Padding classes **********/
+
+  .fr {
+    float: right;
+  }
+
+  .fl {
+    float: left;
+  }
+
+  .relative {
+    position: relative;
+  }
+
+  .absolute {
+    position: absolute;
+  }
+
+  .fixed {
+    position: fixed;
+  }
+
+  .static {
+    position: static;
+  }
+
+  .v-baseline {
+    vertical-align: baseline;
+  }
+
+  .v-middle {
+    vertical-align: middle;
+  }
+
+  .v-bottom {
+    vertical-align: bottom;
+  }
+
+  .v-sub {
+    vertical-align: sub;
+  }
+
+  .v-top {
+    vertical-align: top;
+  }
+
+  .v-super {
+    vertical-align: super;
+  }
+
+  .v-unset {
+    vertical-align: unset;
+  }
+
+  /***** Font ******/
+  .f8 {
+    font-size: 8px;
+  }
+
+  .f10 {
+    font-size: 10px;
+  }
+
+  .f11 {
+    font-size: 11px;
+  }
+
+  .f12 {
+    font-size: 12px;
+  }
+
+  .f13 {
+    font-size: 13px;
+  }
+
+  .f14 {
+    font-size: 14px;
+  }
+
+  .f16 {
+    font-size: 16px;
+  }
+
+  .f18 {
+    font-size: 18px;
+  }
+
+  .f20 {
+    font-size: 20px;
+  }
+
+  .f25 {
+    font-size: 25px;
+  }
+
+  .f30 {
+    font-size: 30px;
+  }
+
+  .f32 {
+    font-size: 32px;
+  }
+
+  .f35 {
+    font-size: 35px;
+  }
+
+  .f40 {
+    font-size: 40px;
+  }
+
+  .f50 {
+    font-size: 50px;
+  }
+
+  /***** END Font ******/
+
+  /***** Margin *******/
+  .m0 {
+    margin: 0;
+  }
+
+  .mt3 {
+    margin-top: 3px;
+  }
+
+  .mt5 {
+    margin-top: 5px;
+  }
+
+  .mt10 {
+    margin-top: 10px;
+  }
+
+  .mt15 {
+    margin-top: 15px;
+  }
+
+  .mt20 {
+    margin-top: 20px;
+  }
+
+  .mt25 {
+    margin-top: 25px;
+  }
+
+  .mt30 {
+    margin-top: 30px;
+  }
+
+  .mt35 {
+    margin-top: 35px;
+  }
+
+  .mt40 {
+    margin-top: 40px;
+  }
+
+  .mt45 {
+    margin-top: 45px;
+  }
+
+  .mt50 {
+    margin-top: 50px;
+  }
+
+  .mr5 {
+    margin-right: 5px;
+  }
+
+  .mr10 {
+    margin-right: 10px;
+  }
+
+  .mr15 {
+    margin-right: 15px;
+  }
+
+  .mr20 {
+    margin-right: 20px;
+  }
+
+  .mr25 {
+    margin-right: 25px;
+  }
+
+  .mr30 {
+    margin-right: 30px;
+  }
+
+  .mr35 {
+    margin-right: 35px;
+  }
+
+  .mr40 {
+    margin-right: 40px;
+  }
+
+  .mb0 {
+    margin-bottom: 0;
+  }
+
+  .mb5 {
+    margin-bottom: 5px;
+  }
+
+  .mb10 {
+    margin-bottom: 10px;
+  }
+
+  .mb15 {
+    margin-bottom: 15px;
+  }
+
+  .mb20 {
+    margin-bottom: 20px;
+  }
+
+  .mb25 {
+    margin-bottom: 25px;
+  }
+
+  .mb30 {
+    margin-bottom: 30px;
+  }
+
+  .mb35 {
+    margin-bottom: 35px;
+  }
+
+  .mb40 {
+    margin-bottom: 40px;
+  }
+
+  .mb45 {
+    margin-bottom: 45px;
+  }
+
+  .mb50 {
+    margin-bottom: 50px;
+  }
+
+  .mb60 {
+    margin-bottom: 60px;
+  }
+
+  .ml5 {
+    margin-left: 5px;
+  }
+
+  .ml10 {
+    margin-left: 10px;
+  }
+
+  .ml15 {
+    margin-left: 15px;
+  }
+
+  .ml20 {
+    margin-left: 20px;
+  }
+
+  .ml25 {
+    margin-left: 25px;
+  }
+
+  .ml30 {
+    margin-left: 30px;
+  }
+
+  .ml35 {
+    margin-left: 35px;
+  }
+
+  .ml40 {
+    margin-left: 40px;
+  }
+
+  /***** Margin END *******/
+
+  .height100vh {
+    height: 100vh;
+  }
+
+  .border-grey {
+    border: solid 1px #eceef3;
+  }
+
+  .border-bottom-grey {
+    border-bottom: solid 1px #eceef3;
+  }
+
+  .border-top-grey {
+    border-top: solid 1px #eceef3;
+  }
+
+  .border-top-light-grey {
+    border-top: solid 1px #c3d1ff;
+  }
+
+  .brc {
+    border-radius: 50%;
+  }
+
+  .br0 {
+    border-radius: 0;
+  }
+
+  .br5 {
+    border-radius: 5px;
+  }
+
+  .br8 {
+    border-radius: 8px;
+  }
+
+  .br10 {
+    border-radius: 10px;
+  }
+
+  .br20 {
+    border-radius: 20px;
+  }
+
+  /*** Text decoration ****/
+  .underline {
+    text-decoration: underline;
+  }
+
+  .line-through {
+    text-decoration: line-through;
+  }
+
+  .dec-none {
+    text-decoration: none;
+  }
+
+  .h10 {
+    height: 10px;
+  }
+
+  .h12 {
+    height: 12px;
+  }
+
+  .h15 {
+    height: 15px;
+  }
+
+  .h18 {
+    height: 18px;
+  }
+
+  .h20 {
+    height: 20px;
+  }
+
+  .h25 {
+    height: 25px;
+  }
+
+  .h30 {
+    height: 30px;
+  }
+
+  .ellipsis {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .outline-none {
+    outline: none;
+  }
+
+  .items {
+    border-top: solid 1px #eceef3;
+  }
+
+  .items:first-child {
+    border-top: 0;
+  }
+
+  .color-extra-light {
+    color: #637281;
+  }
+
+  .invoice-logo {
+    padding: 4vw 0 2vw 5vw;
+    margin-bottom: 30px;
+    text-align: left;
+  }
+
+  .invoice-logo img {
+    max-height: 25px;
+  }
+</style>
+<div class="contract">
+  <div class="container">
+    <div class="card">
+      <!-- Invoice logo  -->
+      <% if invoice.picture.present? %>
+        <div class="invoice-logo">
+          <img src="<%= invoice.picture ? invoice.picture.photo_url : "" %>" class="logo-img">
+        </div>
+      <% end %>
+      <div class="invoice border-bottom-grey pb40">
+        <div class="row">
+          <div class="col-10">
+            <div class="row">
+              <div class="col-5">
+                <div class="bold f40 color-secondary"> Invoice </div>
+                <div class="f14 color-extra-light mb40"> #<%= invoice.invoice_num.to_s %>
+                </div>
+                <div class="mt10">
+                  <div class="bold f18">
+                    <%= client.business_name.to_s.titleize %>
+                  </div>
+                  <div class="f14 color-extra-light mt10">
+                    <%= client.full_address.to_s %>
+                  </div>
+                  <div class="bold mt10 f14"><span class="uppercase">
+                      <%= client.tax_id_type.to_s.upcase %>:
+                    </span>
+                    <%= client.tax_id_number.to_s %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-2 pt40">
+            <div class="bold f20 mb15"><img
+                src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                class="h15 v-baseline">
+              <%= number_with_delimiter(invoice.total_amount.to_cd.to_s) %>
+            </div>
+            <div class="f14">
+              <div class="mb5"><b class="">Due: </b> Upon receipt</div>
+              <div class=""><b class="">Issued: </b>
+                <%= invoice.issue_date.strftime("%b %d, %Y") %>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt40 mb40 bold">
+          <div class="items">
+            <% if invoice.find_tax_level == "invoice" %>
+              <div class="row pt15 pb15 f18">
+                <div class="col col-6">Item</div>
+                <div class="col col-1">Qty</div>
+                <div class="col col-2-5 right">Price</div>
+                <div class="col col-2-5 right">Amount</div>
+              </div> 
+            <% else %>
+              <div class="row pt15 pb15 f18">
+                <div class="col col-5">Item</div>
+                <div class="col col-1">Qty</div>
+                <div class="col col-2 right">Price</div>
+                <div class="col col-2 right">Tax</div>
+                <div class="col col-2 right">Amount</div>
+              </div>
+            <% end %>
+          </div>
+          <% items.each do |item| %>
+            <div class="items">
+              <% if invoice.find_tax_level == "invoice" %>
+                <div class="row pt15 pb15">
+                  <div class="col col-6">
+                    <%= item.description.to_s.titleize %>
+                  </div>
+                  <div class="col col-1">
+                    <%= item.quantity.to_i <=0 ? 1 : item.quantity.to_s %>
+                  </div>
+                  <div class="col col-2-5 right"><img
+                      src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                      class="h12 v-baseline">
+                    <%= number_with_delimiter(item.cost_per.to_s) %>
+                  </div>
+                  <div class="col col-2-5 right">
+                    <%= number_with_delimiter(item.total_cost.to_s) %>
+                  </div>
+                </div>
+              <% else %>
+                <div class="row pt15 pb15 f18">
+                <div class="col col-5"><%= item.description.to_s.titleize %></div>
+                <div class="col col-1"><%= item.quantity.to_i <=0 ? 1 : item.quantity.to_s %></div>
+                <div class="col col-2 right">
+                  <img
+                      src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                      class="h12 v-baseline">
+                    <%= number_with_delimiter(item.cost_per.to_cd.to_s) %>
+                  </div>
+                <div class="col col-2 right">
+                  <% item.taxes.each do |tax| %>
+                    <% if tax.percentage? %>
+                      <%= tax.tax_amt.to_cd.to_s+" %" %>
+                    <% else %>
+                      <img
+                      src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                      class="h12 v-baseline">
+                    <%= number_with_delimiter(tax.tax_amt.to_cd.to_s) %>
+                    <% end %>
+                  <% end %>
+                </div>
+                <div class="col col-2 right"><%= number_with_delimiter(item.total_cost.to_cd.to_s) %></div>
+              </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+        <div class="row bold">
+          <div class="col-6">
+            <div>&nbsp;</div>
+          </div>
+          <div class="col-6">
+            <div class="row pt15 pb15">
+              <div class="col center col-6 color-extra-light">Subtotal</div>
+              <div class="col right col-6"><img
+                  src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                  class="h12 v-baseline">
+                <%= number_with_delimiter(items.pluck(:total_cost).sum.to_cd) %>
+              </div>
+            </div>
+            <!-- START add Discount -->
+            <div class="tax-discount">
+              <div class="pt15 pb15 row border-top-grey mb5">
+                <div class="col center col-6 color-extra-light"> Discount
+                  <% if invoice.percentage? %>
+                    (<%= number_with_delimiter(invoice.discount_amt.to_cd) %>%)
+                      <% end %>
+                </div>
+                <div class="col right col-6"><img
+                    src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                    class="h10 v-baseline">
+                  <%= number_with_delimiter(invoice.total_discount_amt.to_cd) %>
+                </div>
+              </div>
+            </div>
+            <!-- END add Discount -->
+
+            <!-- START add Tax -->
+            <div class="tax-discount">
+              <% taxes.each do |tax| %>
+                <div class="pt15 pb15 mb5 border-top-grey tax-item">
+                  <div class="row">
+                    <div class="col center col-6 color-extra-light uppercase">
+                      <%= tax.name.to_s.upcase %>
+                        <% if tax.percentage? %>
+                          (<%= tax.tax_amt.to_cd %>%)
+                        <% end %>
+
+                    </div>
+                    <div class="col right col-6"><img
+                        src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                        class="h10 v-baseline">
+                      <%= number_with_delimiter(tax.amount.to_cd) %>
+                    </div>
+                  </div>
+                </div>
+                <% end %>
+            </div>
+            <!-- END add Tax-->
+          </div>
+        </div>
+        <div class="row bold">
+          <div class="col-6">
+            <div>&nbsp;</div>
+          </div>
+          <div class="col-6">
+            <div class="row pt15 pb15 border-top-grey">
+              <div class="col center col-6 color-extra-light">Total</div>
+              <div class="col right col-6 bold"><img
+                  src="https://res.cloudinary.com/dustbin-llp/image/upload/v1594881329/mailers/static/rupee-black_2_ljtnpj.png"
+                  class="h10 v-baseline">
+                <%= number_with_delimiter(invoice.total_amount.to_cd) %>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt40 w75 color-extra-light">
+          <div class="bold mb10">Notes:</div>
+          <div>
+            <%= invoice.note %>
+          </div>
+        </div>
+      </div>
+      <div class="row pt40">
+        <div class="invoice col-4">
+          <div class="bold mb10 f18">
+            <%= invoice.user.first_name %>
+          </div>
+          <div class="color-extra-light f14 mb5">
+            <%= invoice.user.full_address %>
+          </div>
+          <% if invoice.user.organization.present? %>
+            <div class="bold f14"><span class="uppercase">
+                <%= invoice.user.organization.tax_id_type.to_s.upcase %>:
+              </span>
+              <%= invoice.user.organization.tax_id_number %>
+            </div>
+            <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

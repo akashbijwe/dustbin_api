@@ -1,0 +1,24 @@
+<h2>All Plans</h2>
+<%= link_to "Add New Plan", new_admin_plan_path, class: "btn btn-warning" %>
+<br/>
+<div class="table-responsive">
+	<table class="table">
+		<tr>
+			<th>Plan Name</th>
+			<th>Package Type</th>
+			<th>Action</th>
+		</tr>
+		<% @plans.each do |plan| %>
+			<tr>
+				<td><b class="text-info"><%= plan.name %></b></td>
+				<td><%= plan.pack_type %></td>
+				<td><%= link_to "View", admin_plan_path(plan), class: "btn btn-block btn-success" %></td>
+			</tr>
+		<% end %>
+		<tr>
+			<td colspan="6">
+				<%= will_paginate @plans , renderer: BootstrapPagination::Rails %>
+			</td>
+		</tr>
+	</table>
+</div>

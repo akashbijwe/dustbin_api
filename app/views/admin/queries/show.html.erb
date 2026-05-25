@@ -1,0 +1,54 @@
+<div class="panel-group">
+	<div class="panel panel-default">
+		<div class="panel-heading"><b><%= @query.name %> : #<%= @query.ticket_id %></b></div>
+		<div class="panel-body">
+			<p><b>Email :</b> <%= @query.email %></p>
+			<p><b>Message :</b> <%= @query.message %></p>
+			<p><b>Status :</b> <%= @query.status %></p>
+			<br>
+
+			<h4>Replies</h4>
+			<% if @posts.empty? %>
+				<small>No Reply yet.</small>
+			<% else %>
+				<% @posts.each do |post| %>
+					<% if post.id.present? %>
+						<div class="panel panel-default">
+							<div class="panel-body">
+								<p><b>Message : </b><%= post.body %></p>
+							</div>
+						</div>
+					<% end %>
+				<% end %>
+			<% end %>
+		</div>
+		<div class="panel-footer">
+			<%= link_to "Back", admin_queries_path, class: "btn btn-default" %>
+			<% if Query.statuses[@query.status] != Query.statuses[:close] %>
+				<%= link_to "Mark Resolved", admin_query_set_status_path(@query), method: :put, class: "btn btn-primary" %>
+			<% end %>
+		</div>
+	</div>
+
+	<% if @post.present? %>
+		<div class="panel panel-default">
+			<div class="panel-heading"><b>Reply to Ticket : #<%= @query.ticket_id%></b></div>
+			<div class="panel-body">
+				<%= form_for @post, :url => admin_query_reply_path(@post.query_id), :method => :post do |f| %>
+					<%= f.hidden_field :user_id, value: current_user.id %>
+					<div class="form-row">
+						<div class="form-group">
+							<%= f.label "Email Body" %>
+							<%= f.text_area :body, class: "form-control"%>
+						</div>
+					</div>
+					<div class="form-row">
+						<%= f.submit 'Submit', class: 'btn btn btn-warning' %>
+					</div>
+				<% end %>
+			</div>
+		</div>
+	<% end %>
+</div>
+
+

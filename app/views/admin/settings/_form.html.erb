@@ -1,0 +1,107 @@
+<div class="form-group row">
+	<%= f.label :for_class, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.select :for_class, Rule.for_class, {include_blank: 'Select'}, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :key, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :key, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :text, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :text, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :input_values, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :input_values, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :selected, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :selected, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :input_type, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.select :input_type, Rule.input_types, {include_blank: 'Select'}, class: "form-control" %>
+	</div>
+</div>
+
+<div class="form-group row">
+	<%= f.label :sort_order, class: "col-sm-2 col-form-label" %>
+	<div class="col-sm-10">
+		<%= f.text_field :sort_order, class: "form-control" %>
+	</div>
+</div>
+
+<hr/>
+<div>
+	<b>Sub Rule</b><small> (Keep empty if you don't have)</small>
+</div>
+<%= f.fields_for :sub_rules do |ff| %>
+	<div class="form-group row">
+		<%= ff.label :key, class: "col-sm-2 col-form-label" %>
+		<div class="col-sm-10">
+			<%= ff.text_field :key, class: "form-control" %>
+		</div>
+	</div>
+
+	<div class="form-group row">
+		<%= ff.label :key_types, class: "col-sm-2 col-form-label" %>
+		<div class="col-sm-10">
+			<%= ff.text_field :key_types, class: "form-control" %>
+		</div>
+	</div>
+
+	<div class="form-group row">
+		<%= ff.label :default_key_type, class: "col-sm-2 col-form-label" %>
+		<div class="col-sm-10">
+			<%= ff.text_field :default_key_type, class: "form-control" %>
+		</div>
+	</div>
+
+	<div class="form-group row">
+		<%= ff.label :text, class: "col-sm-2 col-form-label" %>
+		<div class="col-sm-10">
+			<%= ff.text_field :text, class: "form-control" %>
+		</div>
+	</div>
+
+	<div class="form-group row">
+		<%= ff.label :input_values, class: "col-sm-2 col-form-label" %>
+		<div class="col-sm-10">
+			<%= ff.text_field :input_values, class: "form-control" %>
+		</div>
+	</div>
+
+	<div class="form-group row">
+		<%= ff.label :selected, class: "col-sm-2 col-form-label" %>
+		<div class="col-sm-10">
+			<%= ff.text_field :selected, class: "form-control" %>
+		</div>
+	</div>
+
+	<div class="form-group row">
+		<%= ff.label :input_type, class: "col-sm-2 col-form-label"%>
+		<div class="col-sm-10">
+			<%= ff.select :input_type, Rule.input_types, {include_blank: 'Select'}, class: "form-control" %>
+		</div>
+	</div>
+	<hr>
+	<%= ff.link_to_remove "Remove this sub rule", class: "btn btn-sm btn-danger" %>
+<% end %>
+<%= f.link_to_add "Add a sub rule", :sub_rules, class: "btn btn-sm btn-success" %><br>
+<hr>

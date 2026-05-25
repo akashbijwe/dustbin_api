@@ -1,0 +1,36 @@
+<h3>Rules</h3>
+
+<%= link_to "Add New Rule", new_admin_setting_path, class: 'btn btn-primary' %>
+<%= link_to "Auto Upload Rule", auto_upload_admin_settings_path, class: 'btn btn-warning' %>
+<br><br>
+<table class="table">
+	<tr>
+		<th>Rule Class</th>
+		<th>Rule Name</th>
+		<th width="25%">Rule Option</th>
+		<th>Default</th>
+		<th width="15%">Sub Rule Name</th>
+		<th width="15%">Action</th>
+	</tr>
+	<tbody>
+		<% @rules.each do |rule| %>
+			<tr>
+				<td><%= rule.for_class %></td>
+				<td><%= rule.text %></td>
+				<td><%= rule.input_values %></td>
+				<td><%= rule.selected %></td>
+				<td><%= rule.sub_rules.pluck(:text).join(", ")%></td>
+				<td>
+					<%= link_to 'View', admin_setting_path(rule), class: "btn btn-sm btn-default" %> 
+					<%= link_to 'Edit', edit_admin_setting_path(rule), class: "btn btn-sm btn-success" %> 
+					<%= link_to "Delete", admin_setting_path(rule), method: :delete, class: "btn btn-sm btn-danger" %>
+				</td>
+			</tr>
+		<% end %>
+		<tr>
+			<td colspan="6">
+				<%= will_paginate @rules , renderer: BootstrapPagination::Rails %>
+			</td>
+		</tr>
+	</tbody>
+</table>

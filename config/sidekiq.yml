@@ -1,0 +1,40 @@
+---
+:verbose: false
+:pidfile: ./tmp/pids/sidekiq.pid
+:logfile: ./log/sidekiq.log
+development:
+  :concurrency: 20
+  :queues:
+    - [default, 1]
+    - [proposal_versions, 1]
+    - [mailer, 1]
+    - [sms,1]
+    - [session_activity, 1]
+    - [mailers, 1]
+    - [notification, 1]
+    - [order, 1]
+    - [custom_mail, 1]
+staging:
+  :concurrency: 15
+  :queues:
+    - [default, 3]
+    - [proposal_versions, 1]
+    - [mailer, 1]
+    - [sms,1]
+    - [session_activity, 1]
+    - [mailers, 1]
+    - [notification, 1]
+    - [order, 1]
+    - [custom_mail, 1]
+production:
+  :concurrency: 15
+  :queues:
+    - [default, 3]
+    - [proposal_versions, 1]
+    - [mailer, 1]
+    - [sms,1]
+    - [session_activity, 1]
+    - [mailers, 1]
+    - [notification, 1]
+    - [order, 1]
+    - [custom_mail, 1]

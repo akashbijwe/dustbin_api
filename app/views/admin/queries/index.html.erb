@@ -1,0 +1,26 @@
+<h2>All Queries</h2>
+<div class="table-responsive">
+	<table class="table">
+		<tr>
+			<th>Ticket ID</th>
+			<th>Name</th>
+			<th>Email</th>
+			<th>Status</th>
+			<th>Action</th>
+		</tr>
+		<% @queries.each do |query| %>
+			<tr>
+				<td><b class="text-info"><%= query.ticket_id %></b></td>
+				<td><%= query.name %></td>
+				<td><%= query.email %></td>
+				<td><%= query.status %></td>
+				<td><%= link_to "View", admin_query_path(query), class: "btn btn-block btn-success" %></td>
+			</tr>
+		<% end %>
+		<tr>
+			<td colspan="6">
+				<%= will_paginate @queries , renderer: BootstrapPagination::Rails %>
+			</td>
+		</tr>
+	</table>
+</div>

@@ -1,0 +1,9 @@
+Hi Admin,<br>
+
+Please check admin portal you have one new query raised. <br>
+
+Ticket Number : <%= link_to "##{@query.ticket_id.to_s}", ENV['dustbin_work_admin_host']+"admin/queries/"+@query.id.to_s %><br>
+
+
+Regards,<br>
+Team Dustbin

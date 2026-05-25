@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DustbinApi2</title>
+    <link rel="apple-touch-icon" sizes="72x72" href="/assets/favicon-72x72.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <meta name="robots" content="noindex" />
+    <%= csrf_meta_tags %>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body>
+  	<%= render partial: 'layouts/header' %>
+    <div class="wrapper">
+      <div class="container">
+        <%= render partial: 'layouts/flash_messages' %>
+        <%= yield %>
+      </div>
+      <div class="push"></div>
+    </div>
+    <%= render partial: 'layouts/footer' %>
+  </body>
+</html>

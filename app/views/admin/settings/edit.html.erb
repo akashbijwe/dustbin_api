@@ -1,0 +1,12 @@
+<div class="panel-group">
+	<div class="panel panel-default">
+		<div class="panel-heading"><b>Update Rule</b></div>
+		<div class="panel-body">
+			<%= nested_form_for @rule, url: admin_setting_path, method: :put do |f| %>
+				<%= render partial: 'form', locals: {f: f} %>
+				<%= link_to "Back", admin_settings_path, class: "btn btn-default"%>
+				<%= f.submit "Update", class: "btn btn-primary" %>
+			<% end %>
+		</div>
+	</div>
+</div>

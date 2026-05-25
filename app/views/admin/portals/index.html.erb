@@ -1,0 +1,45 @@
+<h3>Menu</h3>
+<ul class="list-group">
+	
+	<li class="list-group-item list-group-item-success">
+		<span class="text-red">Restricted Use of This Tab :</span> <br><br>
+		<%= link_to "Sidekiq", sidekiq_web_path, class: "btn btn-default" %>
+		<%= link_to "OAuth Applications", oauth_applications_path, class: "btn btn-warning" %>
+	</li>
+</ul>
+<ul class="list-group">
+	<li class="list-group-item list-group-item-success">
+		<span>Menu Options :</span> <br><br>
+		<%= link_to admin_users_path, class: "btn btn-primary" do %>
+			Users
+		<% end %>
+
+		<%= link_to admin_settings_path, class: "btn btn-info" do %>
+			Rule
+		<% end %>
+
+		<%= link_to admin_queries_path, class: "btn btn-success" do %>
+			Query
+		<% end %>
+
+		<%= link_to admin_plans_path, class: "btn btn-danger" do %>
+			Plan's
+		<% end %>
+
+		<%= link_to admin_payment_gateways_path, class: "btn btn-warning" do %>
+			Payment Gateway
+		<% end %>
+	</li>
+</ul>
+<br>
+<h2>Data Analysis</h2>
+<div class="panel-group">
+	<div class="panel panel-primary">
+  		<div class="panel-heading"><b>Total Records</b></div>
+  		<div class="panel-body">
+  			Contract : <%= @contracts_count %><br>
+  			Client : <%= @client_count %><br>
+  			Invoice : <%= @invoice_count %>
+  		</div>
+	</div>
+</div>
